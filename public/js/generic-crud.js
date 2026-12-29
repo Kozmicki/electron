@@ -8,6 +8,7 @@ window.initCrud = function initCrud(config) {
   const fieldsContainer = document.querySelector("#crud-fields");
   const selected = new Map();
   let visibleItems = new Map();
+  const knownItems = new Map();
   const selectionStorageKey = config.selection ? `crud-selection:${config.resource}` : null;
   const persistSelection = () => {
     if (!selectionStorageKey) return;
@@ -33,6 +34,10 @@ window.initCrud = function initCrud(config) {
     if (!config.selection) return;
     const total = [...selected.values()].reduce((sum, value) => sum + value, 0);
     document.querySelector(config.selection.totalSelector).textContent = config.selection.formatTotal(total);
+    config.selection.updateSummary?.({
+      selected,
+      items: [...knownItems.values()],
+    });
   };
   const views = {
     offers: { open: "Otvorene ponude" },
@@ -247,6 +252,7 @@ window.initCrud = function initCrud(config) {
       config.onLoaded?.(items);
       if (config.selection) {
         visibleItems = new Map(items.map((item) => [String(item._id), item]));
+        for (const item of items) knownItems.set(String(item._id), item);
         for (const item of items) {
           const id = String(item._id);
           if (!selected.has(id)) continue;
@@ -338,6 +344,7 @@ window.initCrud = function initCrud(config) {
       if (!canWrite()) return flash("Nemate ovlasti za arhiviranje podataka.");
       await ErpApi.patch(`/api/${config.resource}/${archive.dataset.id}/archive`);
       selected.delete(archive.dataset.id);
+      knownItems.delete(archive.dataset.id);
       persistSelection();
       updateSelectionTotal();
       load();
@@ -346,6 +353,7 @@ window.initCrud = function initCrud(config) {
       if (!canDelete()) return flash("Nemate ovlasti za brisanje podataka.");
       await ErpApi.post(`/api/${config.resource}/${deleteRecord.dataset.id}/permanent-delete`, {});
       selected.delete(deleteRecord.dataset.id);
+      knownItems.delete(deleteRecord.dataset.id);
       persistSelection();
       updateSelectionTotal();
       flash("Zapis je trajno obrisan.", "success");

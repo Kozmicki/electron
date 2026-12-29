@@ -44,5 +44,27 @@ initCrud({
     value: equipmentPrice,
     totalSelector: "#selected-total",
     formatTotal: (total) => equipmentMoney.format(total),
+    updateSummary: ({ selected, items }) => {
+      const countSelected = (priority) => items.filter((item) => {
+        const selectedItem = selected.has(String(item._id));
+        return selectedItem && (!priority || item.priority === priority);
+      }).length;
+      const countUnselected = (priority) => items.filter((item) => {
+        const unselectedItem = !selected.has(String(item._id));
+        return unselectedItem && (!priority || item.priority === priority);
+      }).length;
+      const totals = {
+        "#selected-count": countSelected(),
+        "#unselected-count": countUnselected(),
+        "#required-selected-count": countSelected("obavezno"),
+        "#required-unselected-count": countUnselected("obavezno"),
+        "#optional-selected-count": countSelected("neobavezno"),
+        "#optional-unselected-count": countUnselected("neobavezno"),
+      };
+      for (const [selector, count] of Object.entries(totals)) {
+        const element = document.querySelector(selector);
+        if (element) element.textContent = String(count);
+      }
+    },
   },
 });

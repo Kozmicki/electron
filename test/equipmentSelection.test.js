@@ -14,6 +14,14 @@ test("equipment prices and selected total follow filtering, edits and archiving"
     addEventListener(type, handler) { listeners[`search:${type}`] = handler; },
   };
   const total = { textContent: "" };
+  const counts = {
+    "#selected-count": { textContent: "" },
+    "#unselected-count": { textContent: "" },
+    "#required-selected-count": { textContent: "" },
+    "#required-unselected-count": { textContent: "" },
+    "#optional-selected-count": { textContent: "" },
+    "#optional-unselected-count": { textContent: "" },
+  };
   const form = { addEventListener() {} };
   const nodes = {
     "#table-body": table,
@@ -21,6 +29,7 @@ test("equipment prices and selected total follow filtering, edits and archiving"
     "#search": search,
     "#crud-fields": { innerHTML: "" },
     "#selected-total": total,
+    ...counts,
   };
   let items = [
     { _id: "a", name: "Bušilica", priority: "obavezno", purchasePrice: { $numberDecimal: "10.25" } },
@@ -64,6 +73,12 @@ test("equipment prices and selected total follow filtering, edits and archiving"
   assert.doesNotMatch(table.innerHTML, /data-id="d"[^>]*disabled/);
   assert.match(table.innerHTML, /Cijena nije valjana/);
   assert.match(total.textContent, /0,00/);
+  assert.equal(counts["#selected-count"].textContent, "0");
+  assert.equal(counts["#unselected-count"].textContent, "4");
+  assert.equal(counts["#required-selected-count"].textContent, "0");
+  assert.equal(counts["#required-unselected-count"].textContent, "2");
+  assert.equal(counts["#optional-selected-count"].textContent, "0");
+  assert.equal(counts["#optional-unselected-count"].textContent, "2");
 
   const select = (id, checked) => listeners["table:change"]({
     target: { closest: () => ({ dataset: { id }, checked }) },
@@ -72,6 +87,12 @@ test("equipment prices and selected total follow filtering, edits and archiving"
   select("b", true);
   select("d", true);
   assert.match(total.textContent, /12,75/);
+  assert.equal(counts["#selected-count"].textContent, "3");
+  assert.equal(counts["#unselected-count"].textContent, "1");
+  assert.equal(counts["#required-selected-count"].textContent, "1");
+  assert.equal(counts["#required-unselected-count"].textContent, "1");
+  assert.equal(counts["#optional-selected-count"].textContent, "2");
+  assert.equal(counts["#optional-unselected-count"].textContent, "0");
   assert.deepEqual(JSON.parse(storage.get("crud-selection:equipment")), ["a", "b", "d"]);
 
   search.value = "Bušilica";
