@@ -24,6 +24,14 @@ test("business PDFs embed a Unicode font for Croatian characters", async () => {
   assert.ok(content.includes("/FontFile2"));
   assert.ok(content.includes("/ToUnicode"));
 });
+test("business PDF header includes OIB and banking details", () => {
+  const fs = require("node:fs");
+  const source = fs.readFileSync(require.resolve("../services/pdfService.js"), "utf8");
+  assert.match(source, /OIB: \$\{settings\.oib\}/);
+  assert.match(source, /IBAN: \$\{settings\.iban\}/);
+  assert.doesNotMatch(source, /standardTextBottom\)/);
+});
+
 test("invoice PDF route passes invoice notes to the PDF details", () => {
   const fs = require("node:fs");
   const source = fs.readFileSync(require.resolve("../routes/pdfRoutes.js"), "utf8");

@@ -33,15 +33,17 @@ async function addDocumentHeader(doc, title, number, businessSnapshot, documentW
   doc.font("ErpSans").fontSize(9).fillColor("#4b5563")
     .text(settings?.ownerName || "", left, 70)
     .text([settings?.address, settings?.postalCode, settings?.city].filter(Boolean).join(", "), left, 84)
-    .text([settings?.phone, settings?.email].filter(Boolean).join(" | "), left, 98);
+    .text([settings?.phone, settings?.email].filter(Boolean).join(" | "), left, 98)
+    .text(settings?.oib ? `OIB: ${settings.oib}` : "", left, 112)
+    .text(settings?.iban ? `IBAN: ${settings.iban}${settings.bank ? ` | ${settings.bank}` : ""}` : "", left, 126);
   doc.fillColor("#111827").font("ErpSans-Bold").fontSize(16).text(title, 380, 45, { width: 160, align: "right" });
   doc.font("ErpSans").fontSize(10).text(number, 380, 68, { width: 160, align: "right" });
-  doc.moveTo(50, 125).lineTo(545, 125).strokeColor("#d1d5db").stroke();
+  doc.moveTo(50, 140).lineTo(545, 140).strokeColor("#d1d5db").stroke();
   doc.fillColor("#111827");
   if (documentWarning) {
-    doc.roundedRect(50, 134, 495, 22, 4).fill("#fee2e2");
+    doc.roundedRect(50, 149, 495, 22, 4).fill("#fee2e2");
     doc.font("ErpSans-Bold").fontSize(10).fillColor("#991b1b")
-      .text(documentWarning, 58, 140, { width: 479, align: "center" });
+      .text(documentWarning, 58, 155, { width: 479, align: "center" });
     doc.fillColor("#111827");
   }
 }
@@ -113,13 +115,13 @@ async function createBusinessDocument(title, number, client, items, totals, extr
       || settings?.[extra.standardTextType]
       || "";
   }
-  const clientTop = extra.documentWarning ? 166 : 145;
+  const clientTop = extra.documentWarning ? 181 : 160;
   doc.font("ErpSans-Bold").fontSize(11).text("Klijent", 50, clientTop);
   doc.font("ErpSans").fontSize(10)
     .text(client?.name || extra.clientName || "-", 50, clientTop + 15)
     .text([client?.address, client?.postalCode, client?.city].filter(Boolean).join(", "), 50, clientTop + 29)
     .text([client?.oib, client?.email, client?.phone].filter(Boolean).join(" | "), 50, clientTop + 43);
-  const tableY = addTable(doc, items || [], extra.documentWarning ? 240 : 220);
+  const tableY = addTable(doc, items || [], extra.documentWarning ? 255 : 235);
   const offerDetailsBottom = addOfferDetails(doc, extra.offerDetails, tableY);
   const totalsY = offerDetailsBottom + 10;
   doc.moveTo(350, totalsY).lineTo(545, totalsY).strokeColor("#d1d5db").stroke();
@@ -138,10 +140,6 @@ async function createBusinessDocument(title, number, client, items, totals, extr
       doc.text(standardText, 50, standardTextBottom, { width: 495 });
       standardTextBottom += height + 16;
     }
-  }
-  if (settings?.iban) {
-    doc.font("ErpSans").fontSize(9).fillColor("#4b5563")
-      .text(`IBAN: ${settings.iban}${settings.bank ? ` | ${settings.bank}` : ""}`, 50, standardTextBottom);
   }
   doc.font("ErpSans").fontSize(9).fillColor("#4b5563")
     .text(extra.footer || "Dokument je izračunat putem aplikacije i podliježe provjeri izdavatelja.", 50, 740, { width: 495, align: "center" });
