@@ -216,8 +216,9 @@ body {
   display: flex;
   align-items: center;
   gap: .45rem;
-  margin: 0 0 .75rem;
+  margin: .35rem 0 0;
   color: #64748b;
+  font-size: .7rem;
 }
 .equipment-summary-card {
   min-width: 0;

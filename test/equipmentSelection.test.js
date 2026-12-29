@@ -94,6 +94,7 @@ test("equipment prices and selected total follow filtering, edits and archiving"
   assert.ok(equipmentHtml.indexOf("Neophodnog alata posjedujem") < equipmentHtml.indexOf("Neobveznog alata posjedujem"));
   assert.ok(equipmentHtml.indexOf("Neobveznog alata posjedujem") < equipmentHtml.indexOf("Ukupno alata nedostaje"));
   assert.match(fs.readFileSync(require.resolve("../public/pages/equipment.html"), "utf8"), /role="button" tabindex="0" aria-label="Prikaži sve alate"/);
+  assert.match(fs.readFileSync(require.resolve("../public/pages/equipment.html"), "utf8"), /Tamniji redovi označavaju alat ili opremu pod važećim jamstvom/);
   assert.doesNotMatch(fs.readFileSync(require.resolve("../public/pages/equipment.html"), "utf8"), /id="search"[^>]*max-width:360px/);
   assert.match(fs.readFileSync(require.resolve("../public/pages/equipment.html"), "utf8"), /class="d-flex gap-2 mb-3"/);
   assert.match(fs.readFileSync(require.resolve("../public/pages/equipment.html"), "utf8"), /<th>Datum kupnje<\/th><th>Akcije<\/th>/);
