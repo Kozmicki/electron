@@ -86,20 +86,17 @@ function addOfferDetails(doc, offerDetails, y) {
     ["Plaćanje", offerDetails.paymentReference],
     ["", offerDetails.paymentMethod],
     ["Napomene", offerDetails.notes],
-    ["__standardText", offerDetails.standardText, 7],
   ].filter(([, value]) => String(value || "").trim());
   if (!fields.length) return y;
 
   let detailsY = y + 18;
-  for (const [label, value, fontSize] of fields) {
+  for (const [label, value] of fields) {
     const text = String(value).trim();
-    if (label && label !== "__standardText") {
+    if (label) {
       doc.font("ErpSans-Bold").fontSize(9).text(label, 50, detailsY, { width: 495 });
       detailsY += 13;
     }
-    const textSize = fontSize || 9;
-    const height = doc.font("ErpSans").fontSize(textSize).heightOfString(text, { width: 495 });
-    doc.font("ErpSans").fontSize(textSize);
+    const height = doc.font("ErpSans").fontSize(9).heightOfString(text, { width: 495 });
     doc.text(text, 50, detailsY, { width: 495 });
     detailsY += height + 8;
   }
@@ -133,9 +130,18 @@ async function createBusinessDocument(title, number, client, items, totals, extr
     .text(formatEuro(totals?.taxAmount), 430, totalsY + 26, { width: 115, align: "right" });
   doc.font("ErpSans").fontSize(10).text("Ukupno", 350, totalsY + 40, { width: 80 });
   doc.font("ErpSans-Bold").text(formatEuro(totals?.total), 430, totalsY + 40, { width: 115, align: "right" });
+  let standardTextBottom = totalsY + 78;
+  if (extra.offerDetails && extra.standardTextType) {
+    const standardText = String(settings?.[extra.standardTextType] || extra.offerDetails.standardText || "").trim();
+    if (standardText) {
+      const height = doc.font("ErpSans").fontSize(7).heightOfString(standardText, { width: 495 });
+      doc.text(standardText, 50, standardTextBottom, { width: 495 });
+      standardTextBottom += height + 16;
+    }
+  }
   if (settings?.iban) {
     doc.font("ErpSans").fontSize(9).fillColor("#4b5563")
-      .text(`IBAN: ${settings.iban}${settings.bank ? ` | ${settings.bank}` : ""}`, 50, totalsY + 66);
+      .text(`IBAN: ${settings.iban}${settings.bank ? ` | ${settings.bank}` : ""}`, 50, standardTextBottom);
   }
   doc.font("ErpSans").fontSize(9).fillColor("#4b5563")
     .text(extra.footer || "Dokument je izračunat putem aplikacije i podliježe provjeri izdavatelja.", 50, 740, { width: 495, align: "center" });

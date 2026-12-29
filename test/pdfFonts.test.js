@@ -33,7 +33,8 @@ test("invoice PDF route passes invoice notes to the PDF details", () => {
   assert.match(source, /Plaćanje po ponudi/);
   assert.match(source, /standardTextType:\s*"invoiceText"/);
   assert.match(source, /Način plaćanja/);
-  assert.match(pdfSource, /"__standardText", offerDetails\.standardText, 7/);
+  assert.match(source, /Ponuda je važeća do/);
+  assert.match(pdfSource, /fontSize\(7\)/);
 });
 
 test("offer PDF omits the work description heading when only an item has a description", async () => {

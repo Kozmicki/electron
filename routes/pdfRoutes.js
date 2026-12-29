@@ -2,7 +2,7 @@ const express = require("express");
 const Offer = require("../models/Offer");
 const Invoice = require("../models/Invoice");
 const { requireAuth } = require("../middleware/auth");
-const { createBusinessDocument } = require("../services/pdfService");
+const { createBusinessDocument, formatDate } = require("../services/pdfService");
 
 const router = express.Router();
 router.use(requireAuth);
@@ -22,7 +22,7 @@ router.get("/offers/:id", async (req, res, next) => {
         paymentTerms: item.paymentTerms,
         notes: item.notes,
       },
-      footer: "Ponuda je važeća do navedenog datuma.",
+      footer: `Ponuda je važeća do ${formatDate(item.validUntil)}.`,
     });
     doc.pipe(res);
   } catch (error) { next(error); }
