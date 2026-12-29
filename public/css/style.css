@@ -212,6 +212,13 @@ body {
 }
 .equipment-grand-total span { color: #475569; font-weight: 650; }
 .equipment-grand-total strong { color: #1e293b; }
+.equipment-warranty-legend {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  margin: 0 0 .75rem;
+  color: #64748b;
+}
 .equipment-summary-card {
   min-width: 0;
   display: grid;
