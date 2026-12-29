@@ -99,6 +99,16 @@ initCrud({
         const element = document.querySelector(selector);
         if (element) element.textContent = equipmentMoney.format(total);
       }
+      const grandTotalCount = document.querySelector("#grand-total-count");
+      const grandTotalPrice = document.querySelector("#grand-total-price");
+      if (grandTotalCount) grandTotalCount.textContent = `${items.length} stavki`;
+      if (grandTotalPrice) {
+        const grandPrice = items.reduce((total, item) => {
+          const price = equipmentPrice(item);
+          return price === null ? total : total + price;
+        }, 0);
+        grandTotalPrice.textContent = equipmentMoney.format(grandPrice);
+      }
     },
   },
 });

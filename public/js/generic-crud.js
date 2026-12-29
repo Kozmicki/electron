@@ -120,9 +120,10 @@ window.initCrud = function initCrud(config) {
     const headerRow = tableBody.closest("table")?.querySelector("thead tr");
     if (!headerRow) return;
     const headers = [...headerRow.children];
-    const offset = (config.selection ? 1 : 0) + (config.rowNumber ? 1 : 0);
+    const selectionIndex = config.rowNumber ? 1 : 0;
+    const offset = (config.rowNumber ? 1 : 0) + (config.selection ? 1 : 0);
     if (config.selection) {
-      const selectionHeader = headers[0];
+      const selectionHeader = headers[selectionIndex];
       if (selectionHeader) {
         const label = selectionHeader.textContent.trim() || "Odabir";
         selectionHeader.innerHTML = "";
@@ -252,7 +253,6 @@ window.initCrud = function initCrud(config) {
       }
       const data = await ErpApi.get(`/api/${config.resource}?${params}`);
       const responseItems = data.items || [];
-      knownItems.clear();
       for (const item of responseItems) knownItems.set(String(item._id), item);
       const items = sortItems(config.filterItems ? config.filterItems(responseItems, { selected }) : responseItems);
       config.onLoaded?.(items);
@@ -271,8 +271,8 @@ window.initCrud = function initCrud(config) {
       }
       tableBody.innerHTML = items.map((item, index) => `
         <tr>
-          ${config.selection ? `<td><input class="form-check-input crud-select" type="checkbox" data-id="${escapeHtml(item._id)}" aria-label="${escapeHtml(config.selection.checkLabel || "Odaberi")} ${escapeHtml(item.name)}" ${selected.has(String(item._id)) ? "checked" : ""} ${config.selection.value(item) === null ? "disabled" : ""}></td>` : ""}
           ${config.rowNumber ? `<td>${index + 1}</td>` : ""}
+          ${config.selection ? `<td><input class="form-check-input crud-select" type="checkbox" data-id="${escapeHtml(item._id)}" aria-label="${escapeHtml(config.selection.checkLabel || "Odaberi")} ${escapeHtml(item.name)}" ${selected.has(String(item._id)) ? "checked" : ""} ${config.selection.value(item) === null ? "disabled" : ""}></td>` : ""}
           ${config.columns.map((column) => `<td>${escapeHtml(column.format
             ? column.format(item[column.name], item)
             : currencyFields.has(column.name)

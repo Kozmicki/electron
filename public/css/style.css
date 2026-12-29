@@ -180,6 +180,19 @@ body {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: .75rem;
 }
+.equipment-grand-total {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  margin-bottom: .75rem;
+  padding: .65rem .9rem;
+  border: 1px solid #cbd5e1;
+  border-radius: .75rem;
+  background: #f8fafc;
+  white-space: nowrap;
+}
+.equipment-grand-total span { color: #475569; font-weight: 650; }
+.equipment-grand-total strong { color: #1e293b; }
 .equipment-summary-card {
   min-width: 0;
   display: grid;
@@ -638,6 +651,12 @@ body {
 }
 [data-bs-theme="dark"] .equipment-summary-card span { color: #cbd8ea; }
 [data-bs-theme="dark"] .equipment-summary-card strong { color: #f4f8ff; }
+[data-bs-theme="dark"] .equipment-grand-total {
+  border-color: rgb(170 199 240 / 22%);
+  background: rgb(34 49 73 / 92%);
+}
+[data-bs-theme="dark"] .equipment-grand-total span { color: #cbd8ea; }
+[data-bs-theme="dark"] .equipment-grand-total strong { color: #f4f8ff; }
 [data-bs-theme="dark"] .equipment-summary-missing,
 [data-bs-theme="dark"] .equipment-summary-required-missing,
 [data-bs-theme="dark"] .equipment-summary-optional-missing {

@@ -37,6 +37,8 @@ test("equipment prices and selected total follow filtering, edits and archiving"
     "#optional-selected-price-total": { textContent: "" },
     "#optional-unselected-price-total": { textContent: "" },
   };
+  const grandTotalCount = { textContent: "" };
+  const grandTotalPrice = { textContent: "" };
   const form = { addEventListener() {} };
   const nodes = {
     "#table-body": table,
@@ -45,6 +47,8 @@ test("equipment prices and selected total follow filtering, edits and archiving"
     "#priority-filter": priorityFilter,
     "#ownership-filter": ownershipFilter,
     "#crud-fields": { innerHTML: "" },
+    "#grand-total-count": grandTotalCount,
+    "#grand-total-price": grandTotalPrice,
     ...counts,
     ...prices,
   };
@@ -112,6 +116,8 @@ test("equipment prices and selected total follow filtering, edits and archiving"
   assert.match(prices["#unselected-price-total"].textContent, /12,75/);
   assert.match(prices["#required-unselected-price-total"].textContent, /10,25/);
   assert.match(prices["#optional-unselected-price-total"].textContent, /2,50/);
+  assert.equal(grandTotalCount.textContent, "4 stavki");
+  assert.match(grandTotalPrice.textContent, /12,75/);
 
   priorityFilter.value = "obavezno";
   ownershipFilter.value = "missing";
