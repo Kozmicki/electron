@@ -97,6 +97,7 @@ test("equipment prices and selected total follow filtering, edits and archiving"
   assert.match(fs.readFileSync(require.resolve("../public/pages/equipment.html"), "utf8"), /class="d-flex gap-2 mb-3"/);
   assert.match(fs.readFileSync(require.resolve("../public/pages/equipment.html"), "utf8"), /<th>Datum kupnje<\/th><th>Jamstvo do<\/th>/);
   assert.doesNotMatch(fs.readFileSync(require.resolve("../public/pages/equipment.html"), "utf8"), /<th>Prioritet<\/th>|<th>Stanje<\/th>|<th>Lokacija<\/th>/);
+  assert.match(fs.readFileSync(require.resolve("../public/css/style.css"), "utf8"), /\[data-page="equipment"\] \.crud-table th:nth-child\(7\)/);
   assert.match(fs.readFileSync(require.resolve("../public/pages/equipment.html"), "utf8"), /data-equipment-priority="obavezno" data-equipment-ownership="missing"/);
   assert.match(fs.readFileSync(require.resolve("../public/pages/equipment.html"), "utf8"), /data-equipment-priority="neobavezno" data-equipment-ownership="missing"/);
   assert.match(fs.readFileSync(require.resolve("../public/css/style.css"), "utf8"), /\.equipment-summary-card\.is-active/);

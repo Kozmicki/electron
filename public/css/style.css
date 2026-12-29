@@ -136,6 +136,12 @@ body {
 .metric-link:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
 .metric-more { display: block; margin-top: .75rem; color: #2563eb; font-size: .8rem; font-weight: 600; }
 .crud-table th { white-space: nowrap; background: #f8fafc; }
+[data-page="equipment"] .crud-table th:nth-child(7),
+[data-page="equipment"] .crud-table th:nth-child(8),
+[data-page="equipment"] .crud-table td:nth-child(7),
+[data-page="equipment"] .crud-table td:nth-child(8) {
+  white-space: nowrap;
+}
 .crud-table td { vertical-align: middle; }
 .compact-action {
   width: 2.05rem;
