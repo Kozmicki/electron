@@ -15,6 +15,7 @@ router.get("/offers/:id", async (req, res, next) => {
     res.setHeader("Content-Disposition", `inline; filename="${item.number}.pdf"`);
     const doc = await createBusinessDocument("Ponuda", item.number, item.snapshot?.client || item.client, item.items, item, {
       businessSnapshot: item.snapshot?.business,
+      standardTextType: "offerText",
       offerDetails: {
         description: item.description,
         executionPeriod: item.executionPeriod,
@@ -29,14 +30,18 @@ router.get("/offers/:id", async (req, res, next) => {
 
 router.get("/invoices/:id", async (req, res, next) => {
   try {
-    const item = await Invoice.findById(req.params.id).populate("client");
+    const item = await Invoice.findById(req.params.id).populate("client").populate("offer", "number");
     if (!item) return res.status(404).json({ success: false, message: "Račun nije pronađen." });
     res.setHeader("Content-Type", "application/pdf");
     res.setHeader("Content-Disposition", `inline; filename="${item.number}.pdf"`);
     const doc = await createBusinessDocument("Račun", item.number, item.snapshot?.client || item.client, item.items, item, {
       businessSnapshot: item.snapshot?.business,
+      standardTextType: "invoiceText",
       offerDetails: {
         notes: item.notes,
+        paymentReference: item.offer?.number || item.snapshot?.offerNumber
+          ? `Plaćanje po ponudi ${item.offer?.number || item.snapshot.offerNumber}.`
+          : "",
       },
       footer: "",
     });

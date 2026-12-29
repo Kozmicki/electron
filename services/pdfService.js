@@ -85,18 +85,14 @@ function addOfferDetails(doc, offerDetails, y) {
     ["Uvjeti plaćanja", offerDetails.paymentTerms],
     ["Plaćanje", offerDetails.paymentReference],
     ["Napomene", offerDetails.notes],
-    [offerDetails.standardTextLabel || "Standardni tekst", offerDetails.standardText],
+    ["", offerDetails.standardText],
   ].filter(([, value]) => String(value || "").trim());
   if (!fields.length) return y;
 
   let detailsY = y + 18;
   for (const [label, value] of fields) {
     const text = String(value).trim();
-    const isStandardText = label === "Standardni tekst ponude" || label === "Standardni tekst računa";
-    if (isStandardText) {
-      doc.font("ErpSans").fontSize(9).text(label, 50, detailsY, { width: 495 });
-      detailsY += 13;
-    } else {
+    if (label) {
       doc.font("ErpSans-Bold").fontSize(9).text(label, 50, detailsY, { width: 495 });
       detailsY += 13;
     }
