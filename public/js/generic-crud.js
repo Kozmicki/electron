@@ -120,7 +120,7 @@ window.initCrud = function initCrud(config) {
     const headerRow = tableBody.closest("table")?.querySelector("thead tr");
     if (!headerRow) return;
     const headers = [...headerRow.children];
-    const offset = config.selection ? 1 : 0;
+    const offset = (config.selection ? 1 : 0) + (config.rowNumber ? 1 : 0);
     if (config.selection) {
       const selectionHeader = headers[0];
       if (selectionHeader) {
@@ -269,9 +269,10 @@ window.initCrud = function initCrud(config) {
         persistSelection();
         updateSelectionTotal();
       }
-      tableBody.innerHTML = items.map((item) => `
+      tableBody.innerHTML = items.map((item, index) => `
         <tr>
           ${config.selection ? `<td><input class="form-check-input crud-select" type="checkbox" data-id="${escapeHtml(item._id)}" aria-label="${escapeHtml(config.selection.checkLabel || "Odaberi")} ${escapeHtml(item.name)}" ${selected.has(String(item._id)) ? "checked" : ""} ${config.selection.value(item) === null ? "disabled" : ""}></td>` : ""}
+          ${config.rowNumber ? `<td>${index + 1}</td>` : ""}
           ${config.columns.map((column) => `<td>${escapeHtml(column.format
             ? column.format(item[column.name], item)
             : currencyFields.has(column.name)
@@ -286,7 +287,7 @@ window.initCrud = function initCrud(config) {
             ${canDelete() ? `<button class="btn btn-sm btn-outline-danger delete-record" data-id="${escapeHtml(item._id)}" title="Trajno obriši" aria-label="Trajno obriši"><i class="bi bi-trash"></i></button>` : ""}
           </td>
         </tr>
-      `).join("") || `<tr><td colspan="${config.columns.length + 1 + (config.selection ? 1 : 0)}" class="text-center text-muted py-4">Nema zapisa.</td></tr>`;
+      `).join("") || `<tr><td colspan="${config.columns.length + 1 + (config.selection ? 1 : 0) + (config.rowNumber ? 1 : 0)}" class="text-center text-muted py-4">Nema zapisa.</td></tr>`;
     } catch (error) {
       flash(error.message);
     }

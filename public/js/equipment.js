@@ -14,6 +14,7 @@ initCrud({
   resource: "equipment",
   title: "Oprema",
   sortable: true,
+  rowNumber: true,
   filterElements: ["#priority-filter", "#ownership-filter"],
   filterItems: (items, { selected }) => {
     const priority = document.querySelector("#priority-filter")?.value || "";
