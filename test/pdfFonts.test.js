@@ -3,6 +3,16 @@ const assert = require("node:assert/strict");
 const PDFDocument = require("pdfkit");
 const { createBusinessDocument } = require("../services/pdfService");
 
+test("offer dates and PDF standard-text spacing follow the document layout", () => {
+  const fs = require("node:fs");
+  const offerSource = fs.readFileSync(require.resolve("../public/pages/offers.html"), "utf8");
+  const invoiceSource = fs.readFileSync(require.resolve("../public/js/invoices.js"), "utf8");
+  const pdfSource = fs.readFileSync(require.resolve("../services/pdfService.js"), "utf8");
+  assert.match(offerSource, /name:\s*"issueDate".*name:\s*"validUntil"/s);
+  assert.match(invoiceSource, /name:\s*"issueDate".*name:\s*"dueDate"/s);
+  assert.match(pdfSource, /totalsY \+ 118/);
+});
+
 test("business PDFs embed a Unicode font for Croatian characters", async () => {
   const document = await createBusinessDocument(
     "Ponuda čžšćđ",

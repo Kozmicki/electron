@@ -31,14 +31,14 @@ async function addDocumentHeader(doc, title, number, businessSnapshot, documentW
   const left = logo && fs.existsSync(logo) ? 115 : 50;
   doc.font("ErpSans-Bold").fontSize(20).text(normalizeBusinessName(settings?.name), left, 45);
   doc.font("ErpSans").fontSize(9).fillColor("#4b5563")
-    .text(settings?.ownerName ? `Vlasnik: ${settings.ownerName}` : "", left, 70)
-    .text([settings?.address, settings?.postalCode, settings?.city].filter(Boolean).join(", "), left, 84)
-    .text([settings?.phone, settings?.email].filter(Boolean).join(" | "), left, 98)
-    .text(settings?.oib ? `OIB: ${settings.oib}` : "", left, 112)
-    .text(settings?.iban ? `IBAN: ${settings.iban}${settings.bank ? ` | ${settings.bank}` : ""}` : "", left, 126);
+    .text(settings?.ownerName ? `Vlasnik: ${settings.ownerName}` : "", left, 80)
+    .text([settings?.address, settings?.postalCode, settings?.city].filter(Boolean).join(", "), left, 94)
+    .text([settings?.phone, settings?.email].filter(Boolean).join(" | "), left, 108)
+    .text(settings?.oib ? `OIB: ${settings.oib}` : "", left, 122)
+    .text(settings?.iban ? `IBAN: ${settings.iban}${settings.bank ? ` | ${settings.bank}` : ""}` : "", left, 136);
   doc.fillColor("#111827").font("ErpSans-Bold").fontSize(16).text(title, 380, 45, { width: 160, align: "right" });
   doc.font("ErpSans").fontSize(10).text(number, 380, 68, { width: 160, align: "right" });
-  doc.moveTo(50, 140).lineTo(545, 140).strokeColor("#d1d5db").stroke();
+  doc.moveTo(50, 150).lineTo(545, 150).strokeColor("#d1d5db").stroke();
   doc.fillColor("#111827");
   if (documentWarning) {
     doc.roundedRect(50, 149, 495, 22, 4).fill("#fee2e2");
@@ -116,15 +116,22 @@ async function createBusinessDocument(title, number, client, items, totals, extr
       || "";
   }
   const clientTop = extra.documentWarning ? 181 : 160;
-  doc.font("ErpSans").fontSize(10)
-    .text(client?.name || extra.clientName || "-", 50, clientTop + 15)
-    .text(client?.address ? `Adresa: ${client.address}` : "", 50, clientTop + 29)
-    .text(client?.city ? `Mjesto: ${client.city}` : "", 50, clientTop + 43)
-    .text(client?.postalCode ? `Poštanski broj: ${client.postalCode}` : "", 50, clientTop + 57)
-    .text(client?.oib ? `OIB: ${client.oib}` : "", 50, clientTop + 71)
-    .text([client?.phone ? `Telefon: ${client.phone}` : "", client?.email ? `E-mail: ${client.email}` : ""].filter(Boolean).join(" | ") || "", 50, clientTop + 85)
-    .text(client?.notes ? `Napomena: ${client.notes}` : "", 50, clientTop + 99);
-  const tableY = addTable(doc, items || [], extra.documentWarning ? 330 : 310);
+  doc.font("ErpSans").fontSize(10);
+  let clientRowY = clientTop + 15;
+  const clientLines = [
+    client?.name || extra.clientName || "-",
+    client?.address ? `Adresa: ${client.address}` : "",
+    client?.city ? `Mjesto: ${client.city}` : "",
+    client?.postalCode ? `Poštanski broj: ${client.postalCode}` : "",
+    client?.oib ? `OIB: ${client.oib}` : "",
+    [client?.phone ? `Telefon: ${client.phone}` : "", client?.email ? `E-mail: ${client.email}` : ""].filter(Boolean).join(" | "),
+    client?.notes ? `Napomena: ${client.notes}` : "",
+  ].filter((line) => String(line).trim());
+  for (const line of clientLines) {
+    doc.text(line, 50, clientRowY, { width: 495 });
+    clientRowY += 14;
+  }
+  const tableY = addTable(doc, items || [], Math.max(extra.documentWarning ? 330 : 310, clientRowY + 20));
   const offerDetailsBottom = addOfferDetails(doc, extra.offerDetails, tableY);
   const totalsY = offerDetailsBottom + 10;
   doc.moveTo(350, totalsY).lineTo(545, totalsY).strokeColor("#d1d5db").stroke();
@@ -135,7 +142,7 @@ async function createBusinessDocument(title, number, client, items, totals, extr
     .text(formatEuro(totals?.taxAmount), 430, totalsY + 26, { width: 115, align: "right" });
   doc.font("ErpSans").fontSize(10).text("Ukupno", 350, totalsY + 40, { width: 80 });
   doc.font("ErpSans-Bold").text(formatEuro(totals?.total), 430, totalsY + 40, { width: 115, align: "right" });
-  let standardTextBottom = totalsY + 78;
+  let standardTextBottom = totalsY + 118;
   if (extra.offerDetails && extra.standardTextType) {
     const standardText = String(settings?.[extra.standardTextType] || extra.offerDetails.standardText || "").trim();
     if (standardText) {
