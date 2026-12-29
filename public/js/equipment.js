@@ -102,3 +102,21 @@ initCrud({
     },
   },
 });
+
+document.querySelectorAll?.("[data-equipment-priority]").forEach((card) => {
+  const applyFilter = () => {
+    const priorityFilter = document.querySelector("#priority-filter");
+    const ownershipFilter = document.querySelector("#ownership-filter");
+    if (!priorityFilter || !ownershipFilter) return;
+    priorityFilter.value = card.dataset.equipmentPriority || "";
+    ownershipFilter.value = card.dataset.equipmentOwnership || "";
+    ownershipFilter.dispatchEvent(new Event("change", { bubbles: true }));
+  };
+  card.addEventListener("click", applyFilter);
+  card.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      applyFilter();
+    }
+  });
+});

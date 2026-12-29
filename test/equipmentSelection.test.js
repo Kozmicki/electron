@@ -89,7 +89,7 @@ test("equipment prices and selected total follow filtering, edits and archiving"
   assert.match(table.innerHTML, /data-id="c"[^>]*disabled/);
   assert.doesNotMatch(table.innerHTML, /data-id="d"[^>]*disabled/);
   assert.match(table.innerHTML, /Cijena nije valjana/);
-  assert.match(fs.readFileSync(require.resolve("../public/pages/equipment.html"), "utf8"), /<th>Redni broj<\/th>/);
+  assert.match(fs.readFileSync(require.resolve("../public/pages/equipment.html"), "utf8"), /<thead><tr><th><\/th><th>Posjedujem<\/th>/);
   assert.match(table.innerHTML, /<td>1<\/td>[\s\S]*<td>2<\/td>/);
   assert.doesNotMatch(fs.readFileSync(require.resolve("../public/js/equipment.js"), "utf8"), /name:\s*"rowNumber"/);
   assert.match(fs.readFileSync(require.resolve("../public/pages/equipment.html"), "utf8"), /priority-filter/);
@@ -100,6 +100,8 @@ test("equipment prices and selected total follow filtering, edits and archiving"
   assert.match(fs.readFileSync(require.resolve("../public/pages/equipment.html"), "utf8"), /Potrebnog alata posjedujem/);
   assert.match(fs.readFileSync(require.resolve("../public/pages/equipment.html"), "utf8"), /Neobveznog alata nedostaje/);
   assert.match(fs.readFileSync(require.resolve("../public/pages/equipment.html"), "utf8"), /Neobveznog alata posjedujem/);
+  assert.match(fs.readFileSync(require.resolve("../public/pages/equipment.html"), "utf8"), /data-equipment-priority="obavezno" data-equipment-ownership="missing"/);
+  assert.match(fs.readFileSync(require.resolve("../public/pages/equipment.html"), "utf8"), /data-equipment-priority="neobavezno" data-equipment-ownership="missing"/);
   assert.equal(counts["#selected-count"].textContent, "0");
   assert.equal(counts["#unselected-count"].textContent, "4");
   assert.equal(counts["#required-selected-count"].textContent, "0");
