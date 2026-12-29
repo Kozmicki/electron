@@ -86,8 +86,8 @@ test("equipment prices and selected total follow filtering, edits and archiving"
   assert.doesNotMatch(fs.readFileSync(require.resolve("../public/js/equipment.js"), "utf8"), /name:\s*"rowNumber"/);
   assert.match(fs.readFileSync(require.resolve("../public/pages/equipment.html"), "utf8"), /Ukupno alata nedostaje/);
   assert.match(fs.readFileSync(require.resolve("../public/pages/equipment.html"), "utf8"), /Ukupno alata posjedujem/);
-  assert.match(fs.readFileSync(require.resolve("../public/pages/equipment.html"), "utf8"), /Potrebnog alata nedostaje/);
-  assert.match(fs.readFileSync(require.resolve("../public/pages/equipment.html"), "utf8"), /Potrebnog alata posjedujem/);
+  assert.match(fs.readFileSync(require.resolve("../public/pages/equipment.html"), "utf8"), /Neophodnog alata nedostaje/);
+  assert.match(fs.readFileSync(require.resolve("../public/pages/equipment.html"), "utf8"), /Neophodnog alata posjedujem/);
   assert.match(fs.readFileSync(require.resolve("../public/pages/equipment.html"), "utf8"), /Neobveznog alata nedostaje/);
   assert.match(fs.readFileSync(require.resolve("../public/pages/equipment.html"), "utf8"), /Neobveznog alata posjedujem/);
   assert.match(fs.readFileSync(require.resolve("../public/pages/equipment.html"), "utf8"), /role="button" tabindex="0" aria-label="Prikaži sve alate"/);
