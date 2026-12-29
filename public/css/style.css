@@ -223,15 +223,6 @@ body {
   box-shadow: 0 0 0 3px #2563eb, 0 .55rem 1.25rem rgb(37 99 235 / 22%);
   transform: translateY(-2px);
 }
-.equipment-summary-card.is-active::after {
-  content: "Aktivan filter";
-  align-self: end;
-  color: #1d4ed8;
-  font-size: .72rem;
-  font-weight: 750;
-  text-transform: uppercase;
-  letter-spacing: .04em;
-}
 .equipment-grand-total.is-active {
   border: 2px solid #2563eb;
   box-shadow: 0 0 0 3px rgb(37 99 235 / 16%);
@@ -679,7 +670,6 @@ body {
 [data-bs-theme="dark"] .equipment-summary-card.is-active {
   box-shadow: 0 0 0 3px #93c5fd, 0 .55rem 1.25rem rgb(37 99 235 / 28%);
 }
-[data-bs-theme="dark"] .equipment-summary-card.is-active::after { color: #bfdbfe; }
 [data-bs-theme="dark"] .equipment-grand-total.is-active {
   border-color: #93c5fd;
   box-shadow: 0 0 0 3px rgb(147 197 253 / 20%);
