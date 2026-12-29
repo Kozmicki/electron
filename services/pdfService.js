@@ -116,14 +116,15 @@ async function createBusinessDocument(title, number, client, items, totals, extr
       || "";
   }
   const clientTop = extra.documentWarning ? 181 : 160;
-  doc.font("ErpSans-Bold").fontSize(11).text("Klijent", 50, clientTop);
   doc.font("ErpSans").fontSize(10)
     .text(client?.name || extra.clientName || "-", 50, clientTop + 15)
-    .text([client?.address, client?.postalCode, client?.city].filter(Boolean).join(", ") || "", 50, clientTop + 29)
-    .text(client?.oib ? `OIB: ${client.oib}` : "", 50, clientTop + 43)
-    .text([client?.phone ? `Telefon: ${client.phone}` : "", client?.email ? `E-mail: ${client.email}` : ""].filter(Boolean).join(" | ") || "", 50, clientTop + 57)
-    .text(client?.notes ? `Napomena: ${client.notes}` : "", 50, clientTop + 71);
-  const tableY = addTable(doc, items || [], extra.documentWarning ? 270 : 250);
+    .text(client?.address ? `Adresa: ${client.address}` : "", 50, clientTop + 29)
+    .text(client?.city ? `Mjesto: ${client.city}` : "", 50, clientTop + 43)
+    .text(client?.postalCode ? `Poštanski broj: ${client.postalCode}` : "", 50, clientTop + 57)
+    .text(client?.oib ? `OIB: ${client.oib}` : "", 50, clientTop + 71)
+    .text([client?.phone ? `Telefon: ${client.phone}` : "", client?.email ? `E-mail: ${client.email}` : ""].filter(Boolean).join(" | ") || "", 50, clientTop + 85)
+    .text(client?.notes ? `Napomena: ${client.notes}` : "", 50, clientTop + 99);
+  const tableY = addTable(doc, items || [], extra.documentWarning ? 305 : 285);
   const offerDetailsBottom = addOfferDetails(doc, extra.offerDetails, tableY);
   const totalsY = offerDetailsBottom + 10;
   doc.moveTo(350, totalsY).lineTo(545, totalsY).strokeColor("#d1d5db").stroke();
