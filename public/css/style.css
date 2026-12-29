@@ -142,6 +142,11 @@ body {
 }
 [data-page="equipment"] .equipment-warranty-active td {
   font-weight: 700;
+  color: #fff;
+  background: rgb(0 0 0 / 80%);
+}
+[data-page="equipment"] .equipment-warranty-active:hover td {
+  background: rgb(0 0 0 / 88%);
 }
 .crud-table td { vertical-align: middle; }
 .compact-action {
@@ -821,6 +826,13 @@ body {
 [data-bs-theme="dark"] .table { --bs-table-bg: transparent; }
 [data-bs-theme="dark"] .table > :not(caption) > * > * { border-bottom-color: #34445a; }
 [data-bs-theme="dark"] .table tbody tr:hover > * { background-color: #293d57; }
+[data-bs-theme="dark"] [data-page="equipment"] .equipment-warranty-active td {
+  color: #fff;
+  background: rgb(0 0 0 / 80%);
+}
+[data-bs-theme="dark"] [data-page="equipment"] .equipment-warranty-active:hover td {
+  background: rgb(0 0 0 / 88%);
+}
 [data-bs-theme="dark"] .crud-table th { color: #c1d0e2; background: #23344b; }
 [data-bs-theme="dark"] .list-group-item,
 [data-bs-theme="dark"] .modal-header,
