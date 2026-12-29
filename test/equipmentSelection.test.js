@@ -23,10 +23,10 @@ test("equipment prices and selected total follow filtering, edits and archiving"
     "#selected-total": total,
   };
   let items = [
-    { _id: "a", name: "Bušilica", purchasePrice: { $numberDecimal: "10.25" } },
-    { _id: "b", name: "Kliješta", purchasePrice: { $numberDecimal: "2.50" } },
-    { _id: "c", name: "Neispravno", purchasePrice: { $numberDecimal: "NaN" } },
-    { _id: "d", name: "Besplatno", purchasePrice: { $numberDecimal: "0" } },
+    { _id: "a", name: "Bušilica", priority: "obavezno", purchasePrice: { $numberDecimal: "10.25" } },
+    { _id: "b", name: "Kliješta", priority: "neobavezno", purchasePrice: { $numberDecimal: "2.50" } },
+    { _id: "c", name: "Neispravno", priority: "obavezno", purchasePrice: { $numberDecimal: "NaN" } },
+    { _id: "d", name: "Besplatno", priority: "neobavezno", purchasePrice: { $numberDecimal: "0" } },
   ];
   const storage = new Map();
   const localStorage = {
@@ -58,6 +58,8 @@ test("equipment prices and selected total follow filtering, edits and archiving"
 
   assert.match(table.innerHTML, /10,25/);
   assert.match(table.innerHTML, /2,50/);
+  assert.match(table.innerHTML, /obavezno/);
+  assert.match(table.innerHTML, /neobavezno/);
   assert.match(table.innerHTML, /data-id="c"[^>]*disabled/);
   assert.doesNotMatch(table.innerHTML, /data-id="d"[^>]*disabled/);
   assert.match(table.innerHTML, /Cijena nije valjana/);

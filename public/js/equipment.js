@@ -19,6 +19,7 @@ initCrud({
     { name: "manufacturer", label: "Proizvođač" },
     { name: "model", label: "Model" },
     { name: "serialNumber", label: "Serijski broj" },
+    { name: "priority", label: "Prioritet", required: true, type: "select", options: ["obavezno", "neobavezno"] },
     { name: "purchaseDate", label: "Datum kupnje", type: "date" },
     { name: "purchasePrice", label: "Nabavna cijena", type: "number", step: "0.01" },
     { name: "warrantyUntil", label: "Jamstvo do", type: "date" },
@@ -31,6 +32,7 @@ initCrud({
     { name: "manufacturer" },
     { name: "model" },
     { name: "serialNumber" },
+    { name: "priority" },
     { name: "purchasePrice", format: (_, item) => {
       const price = equipmentPrice(item);
       return price === null ? "Cijena nije valjana" : equipmentMoney.format(price);
