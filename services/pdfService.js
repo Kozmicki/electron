@@ -83,15 +83,23 @@ function addOfferDetails(doc, offerDetails, y) {
     ["Opis radova", offerDetails.description],
     ["Rok izvođenja", offerDetails.executionPeriod],
     ["Uvjeti plaćanja", offerDetails.paymentTerms],
+    ["Plaćanje", offerDetails.paymentReference],
     ["Napomene", offerDetails.notes],
+    [offerDetails.standardTextLabel || "Standardni tekst", offerDetails.standardText],
   ].filter(([, value]) => String(value || "").trim());
   if (!fields.length) return y;
 
   let detailsY = y + 18;
   for (const [label, value] of fields) {
     const text = String(value).trim();
-    doc.font("ErpSans-Bold").fontSize(9).text(label, 50, detailsY, { width: 495 });
-    detailsY += 13;
+    const isStandardText = label === "Standardni tekst ponude" || label === "Standardni tekst računa";
+    if (isStandardText) {
+      doc.font("ErpSans").fontSize(9).text(label, 50, detailsY, { width: 495 });
+      detailsY += 13;
+    } else {
+      doc.font("ErpSans-Bold").fontSize(9).text(label, 50, detailsY, { width: 495 });
+      detailsY += 13;
+    }
     const height = doc.font("ErpSans").fontSize(9).heightOfString(text, { width: 495 });
     doc.text(text, 50, detailsY, { width: 495 });
     detailsY += height + 8;
@@ -103,6 +111,12 @@ async function createBusinessDocument(title, number, client, items, totals, extr
   const doc = new PDFDocument({ margin: 50, size: "A4" });
   registerPdfFonts(doc);
   await addDocumentHeader(doc, title, number, extra.businessSnapshot, extra.documentWarning);
+  const settings = extra.businessSnapshot || await BusinessSettings.findOne();
+  if (extra.offerDetails && extra.standardTextType) {
+    extra.offerDetails.standardText = extra.offerDetails.standardText
+      || settings?.[extra.standardTextType]
+      || "";
+  }
   const clientTop = extra.documentWarning ? 166 : 145;
   doc.font("ErpSans-Bold").fontSize(11).text("Klijent", 50, clientTop);
   doc.font("ErpSans").fontSize(10)
@@ -120,7 +134,6 @@ async function createBusinessDocument(title, number, client, items, totals, extr
     .text(formatEuro(totals?.taxAmount), 430, totalsY + 26, { width: 115, align: "right" });
   doc.font("ErpSans").fontSize(10).text("Ukupno", 350, totalsY + 40, { width: 80 });
   doc.font("ErpSans-Bold").text(formatEuro(totals?.total), 430, totalsY + 40, { width: 115, align: "right" });
-  const settings = extra.businessSnapshot || await BusinessSettings.findOne();
   if (settings?.iban) {
     doc.font("ErpSans").fontSize(9).fillColor("#4b5563")
       .text(`IBAN: ${settings.iban}${settings.bank ? ` | ${settings.bank}` : ""}`, 50, totalsY + 66);
