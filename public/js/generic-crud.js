@@ -251,7 +251,10 @@ window.initCrud = function initCrud(config) {
         for (const [key, value] of Object.entries(config.filters())) if (value) params.set(key, value);
       }
       const data = await ErpApi.get(`/api/${config.resource}?${params}`);
-      const items = sortItems(data.items || []);
+      const responseItems = data.items || [];
+      knownItems.clear();
+      for (const item of responseItems) knownItems.set(String(item._id), item);
+      const items = sortItems(config.filterItems ? config.filterItems(responseItems, { selected }) : responseItems);
       config.onLoaded?.(items);
       if (config.selection) {
         visibleItems = new Map(items.map((item) => [String(item._id), item]));
@@ -406,6 +409,9 @@ window.initCrud = function initCrud(config) {
 
   search?.addEventListener("input", () => window.clearTimeout(state.searchTimer) || (state.searchTimer = window.setTimeout(load, 150)));
   viewFilter?.addEventListener("change", load);
+  config.filterElements?.forEach((selector) => {
+    document.querySelector(selector)?.addEventListener("change", load);
+  });
   window.addEventListener("erp:auth", () => {
     if (!canWrite()) document.querySelector("#new-button")?.setAttribute("hidden", "");
     load();

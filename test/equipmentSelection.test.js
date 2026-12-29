@@ -13,6 +13,14 @@ test("equipment prices and selected total follow filtering, edits and archiving"
     value: "",
     addEventListener(type, handler) { listeners[`search:${type}`] = handler; },
   };
+  const priorityFilter = {
+    value: "",
+    addEventListener(type, handler) { listeners[`priority:${type}`] = handler; },
+  };
+  const ownershipFilter = {
+    value: "",
+    addEventListener(type, handler) { listeners[`ownership:${type}`] = handler; },
+  };
   const counts = {
     "#selected-count": { textContent: "" },
     "#unselected-count": { textContent: "" },
@@ -34,6 +42,8 @@ test("equipment prices and selected total follow filtering, edits and archiving"
     "#table-body": table,
     "#crud-form": form,
     "#search": search,
+    "#priority-filter": priorityFilter,
+    "#ownership-filter": ownershipFilter,
     "#crud-fields": { innerHTML: "" },
     ...counts,
     ...prices,
@@ -79,6 +89,8 @@ test("equipment prices and selected total follow filtering, edits and archiving"
   assert.match(table.innerHTML, /data-id="c"[^>]*disabled/);
   assert.doesNotMatch(table.innerHTML, /data-id="d"[^>]*disabled/);
   assert.match(table.innerHTML, /Cijena nije valjana/);
+  assert.match(fs.readFileSync(require.resolve("../public/pages/equipment.html"), "utf8"), /priority-filter/);
+  assert.match(fs.readFileSync(require.resolve("../public/pages/equipment.html"), "utf8"), /ownership-filter/);
   assert.match(fs.readFileSync(require.resolve("../public/pages/equipment.html"), "utf8"), /Ukupno alata nedostaje/);
   assert.match(fs.readFileSync(require.resolve("../public/pages/equipment.html"), "utf8"), /Ukupno alata posjedujem/);
   assert.match(fs.readFileSync(require.resolve("../public/pages/equipment.html"), "utf8"), /Potrebnog alata nedostaje/);
@@ -95,6 +107,18 @@ test("equipment prices and selected total follow filtering, edits and archiving"
   assert.match(prices["#unselected-price-total"].textContent, /12,75/);
   assert.match(prices["#required-unselected-price-total"].textContent, /10,25/);
   assert.match(prices["#optional-unselected-price-total"].textContent, /2,50/);
+
+  priorityFilter.value = "obavezno";
+  ownershipFilter.value = "missing";
+  listeners["priority:change"]();
+  await new Promise(setImmediate);
+  assert.match(table.innerHTML, /Neispravno/);
+  assert.match(table.innerHTML, /Bušilica/);
+  assert.doesNotMatch(table.innerHTML, /Kliješta/);
+  priorityFilter.value = "";
+  ownershipFilter.value = "";
+  listeners["ownership:change"]();
+  await new Promise(setImmediate);
 
   const select = (id, checked) => listeners["table:change"]({
     target: { closest: () => ({ dataset: { id }, checked }) },

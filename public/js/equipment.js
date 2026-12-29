@@ -14,6 +14,18 @@ initCrud({
   resource: "equipment",
   title: "Oprema",
   sortable: true,
+  filterElements: ["#priority-filter", "#ownership-filter"],
+  filterItems: (items, { selected }) => {
+    const priority = document.querySelector("#priority-filter")?.value || "";
+    const ownership = document.querySelector("#ownership-filter")?.value || "";
+    return items.filter((item) => {
+      if (priority && item.priority !== priority) return false;
+      const isOwned = selected.has(String(item._id));
+      if (ownership === "owned" && !isOwned) return false;
+      if (ownership === "missing" && isOwned) return false;
+      return true;
+    });
+  },
   fields: [
     { name: "name", label: "Naziv", required: true },
     { name: "manufacturer", label: "Proizvođač" },
