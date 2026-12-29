@@ -237,19 +237,35 @@ body {
   font-size: 1rem;
   overflow-wrap: anywhere;
 }
-.equipment-summary-missing,
-.equipment-summary-required-missing,
-.equipment-summary-optional-missing {
-  border: 1px solid #f2d39b;
-  border-left: 5px solid #d97706;
-  background: #fffbeb;
+.equipment-summary-owned {
+  border: 1px solid #7dd3fc;
+  border-left: 5px solid #0284c7;
+  background: #e0f2fe;
 }
-.equipment-summary-owned,
-.equipment-summary-required-owned,
+.equipment-summary-required-owned {
+  border: 1px solid #c4b5fd;
+  border-left: 5px solid #7c3aed;
+  background: #ede9fe;
+}
 .equipment-summary-optional-owned {
-  border: 1px solid #bfdbfe;
-  border-left: 5px solid #2563eb;
-  background: #eff6ff;
+  border: 1px solid #67e8f9;
+  border-left: 5px solid #0891b2;
+  background: #cffafe;
+}
+.equipment-summary-missing {
+  border: 1px solid #fcd34d;
+  border-left: 5px solid #d97706;
+  background: #fef3c7;
+}
+.equipment-summary-required-missing {
+  border: 1px solid #fca5a5;
+  border-left: 5px solid #dc2626;
+  background: #fee2e2;
+}
+.equipment-summary-optional-missing {
+  border: 1px solid #f9a8d4;
+  border-left: 5px solid #db2777;
+  background: #fce7f3;
 }
 @media (max-width: 991.98px) {
   .equipment-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -680,19 +696,35 @@ body {
 }
 [data-bs-theme="dark"] .equipment-grand-total span { color: #cbd8ea; }
 [data-bs-theme="dark"] .equipment-grand-total strong { color: #f4f8ff; }
-[data-bs-theme="dark"] .equipment-summary-missing,
-[data-bs-theme="dark"] .equipment-summary-required-missing,
-[data-bs-theme="dark"] .equipment-summary-optional-missing {
-  border-color: rgb(251 191 36 / 48%);
-  border-left: 5px solid #f59e0b;
-  background: rgb(120 53 15 / 48%);
+[data-bs-theme="dark"] .equipment-summary-owned {
+  border-color: rgb(56 189 248 / 55%);
+  border-left: 5px solid #38bdf8;
+  background: rgb(7 89 133 / 48%);
 }
-[data-bs-theme="dark"] .equipment-summary-owned,
-[data-bs-theme="dark"] .equipment-summary-required-owned,
+[data-bs-theme="dark"] .equipment-summary-required-owned {
+  border-color: rgb(196 181 253 / 55%);
+  border-left: 5px solid #a78bfa;
+  background: rgb(91 33 182 / 48%);
+}
 [data-bs-theme="dark"] .equipment-summary-optional-owned {
-  border-color: rgb(147 197 253 / 48%);
-  border-left: 5px solid #60a5fa;
-  background: rgb(30 64 175 / 42%);
+  border-color: rgb(103 232 249 / 55%);
+  border-left: 5px solid #22d3ee;
+  background: rgb(21 94 117 / 48%);
+}
+[data-bs-theme="dark"] .equipment-summary-missing {
+  border-color: rgb(252 211 77 / 55%);
+  border-left: 5px solid #fbbf24;
+  background: rgb(146 64 14 / 48%);
+}
+[data-bs-theme="dark"] .equipment-summary-required-missing {
+  border-color: rgb(252 165 165 / 55%);
+  border-left: 5px solid #f87171;
+  background: rgb(153 27 27 / 48%);
+}
+[data-bs-theme="dark"] .equipment-summary-optional-missing {
+  border-color: rgb(249 168 212 / 55%);
+  border-left: 5px solid #f472b6;
+  background: rgb(131 24 67 / 48%);
 }
 [data-bs-theme="dark"] .page-summary,
 [data-bs-theme="dark"] .dashboard-eyebrow,

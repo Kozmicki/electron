@@ -98,8 +98,12 @@ test("equipment prices and selected total follow filtering, edits and archiving"
   assert.match(fs.readFileSync(require.resolve("../public/pages/equipment.html"), "utf8"), /data-equipment-priority="obavezno" data-equipment-ownership="missing"/);
   assert.match(fs.readFileSync(require.resolve("../public/pages/equipment.html"), "utf8"), /data-equipment-priority="neobavezno" data-equipment-ownership="missing"/);
   assert.match(fs.readFileSync(require.resolve("../public/css/style.css"), "utf8"), /\.equipment-summary-card\.is-active/);
-  assert.match(fs.readFileSync(require.resolve("../public/css/style.css"), "utf8"), /equipment-summary-owned[\s\S]*#2563eb/);
-  assert.match(fs.readFileSync(require.resolve("../public/css/style.css"), "utf8"), /equipment-summary-missing[\s\S]*#d97706/);
+  assert.match(fs.readFileSync(require.resolve("../public/css/style.css"), "utf8"), /\.equipment-summary-owned/);
+  assert.match(fs.readFileSync(require.resolve("../public/css/style.css"), "utf8"), /\.equipment-summary-required-owned/);
+  assert.match(fs.readFileSync(require.resolve("../public/css/style.css"), "utf8"), /\.equipment-summary-optional-owned/);
+  assert.match(fs.readFileSync(require.resolve("../public/css/style.css"), "utf8"), /\.equipment-summary-missing/);
+  assert.match(fs.readFileSync(require.resolve("../public/css/style.css"), "utf8"), /\.equipment-summary-required-missing/);
+  assert.match(fs.readFileSync(require.resolve("../public/css/style.css"), "utf8"), /\.equipment-summary-optional-missing/);
   assert.match(fs.readFileSync(require.resolve("../public/js/equipment.js"), "utf8"), /classList\.toggle\("is-active"/);
   assert.equal(counts["#selected-count"].textContent, "3");
   assert.equal(counts["#unselected-count"].textContent, "1");
