@@ -27,11 +27,13 @@ test("business PDFs embed a Unicode font for Croatian characters", async () => {
 test("invoice PDF route passes invoice notes to the PDF details", () => {
   const fs = require("node:fs");
   const source = fs.readFileSync(require.resolve("../routes/pdfRoutes.js"), "utf8");
+  const pdfSource = fs.readFileSync(require.resolve("../services/pdfService.js"), "utf8");
   assert.match(source, /createBusinessDocument\("Račun"/);
   assert.match(source, /offerDetails:\s*\{\s*notes:\s*item\.notes/);
   assert.match(source, /Plaćanje po ponudi/);
   assert.match(source, /standardTextType:\s*"invoiceText"/);
   assert.match(source, /Način plaćanja/);
+  assert.match(pdfSource, /"__standardText", offerDetails\.standardText, 7/);
 });
 
 test("offer PDF omits the work description heading when only an item has a description", async () => {

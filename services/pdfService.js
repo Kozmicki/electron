@@ -86,18 +86,20 @@ function addOfferDetails(doc, offerDetails, y) {
     ["Plaćanje", offerDetails.paymentReference],
     ["", offerDetails.paymentMethod],
     ["Napomene", offerDetails.notes],
-    ["", offerDetails.standardText],
+    ["__standardText", offerDetails.standardText, 7],
   ].filter(([, value]) => String(value || "").trim());
   if (!fields.length) return y;
 
   let detailsY = y + 18;
-  for (const [label, value] of fields) {
+  for (const [label, value, fontSize] of fields) {
     const text = String(value).trim();
-    if (label) {
+    if (label && label !== "__standardText") {
       doc.font("ErpSans-Bold").fontSize(9).text(label, 50, detailsY, { width: 495 });
       detailsY += 13;
     }
-    const height = doc.font("ErpSans").fontSize(9).heightOfString(text, { width: 495 });
+    const textSize = fontSize || 9;
+    const height = doc.font("ErpSans").fontSize(textSize).heightOfString(text, { width: 495 });
+    doc.font("ErpSans").fontSize(textSize);
     doc.text(text, 50, detailsY, { width: 495 });
     detailsY += height + 8;
   }
