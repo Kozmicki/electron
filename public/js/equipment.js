@@ -48,13 +48,12 @@ initCrud({
     { name: "manufacturer" },
     { name: "model" },
     { name: "serialNumber" },
-    { name: "priority" },
     { name: "purchasePrice", format: (_, item) => {
       const price = equipmentPrice(item);
       return price === null ? "Cijena nije valjana" : equipmentMoney.format(price);
     } },
-    { name: "condition" },
-    { name: "location" },
+    { name: "purchaseDate", format: (value) => value ? new Date(value).toLocaleDateString("hr-HR") : "-" },
+    { name: "warrantyUntil", format: (value) => value ? new Date(value).toLocaleDateString("hr-HR") : "-" },
   ],
   summary: {
     update: (items) => {
