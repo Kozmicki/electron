@@ -32,7 +32,13 @@ window.initCrud = function initCrud(config) {
   }
   const updateSelectionTotal = () => {
     if (!config.selection) return;
-    const total = [...selected.values()].reduce((sum, value) => sum + value, 0);
+    const total = config.selection.totalMode === "unselected"
+      ? [...knownItems.values()].reduce((sum, item) => {
+          if (selected.has(String(item._id))) return sum;
+          const value = config.selection.value(item);
+          return value === null ? sum : sum + value;
+        }, 0)
+      : [...selected.values()].reduce((sum, value) => sum + value, 0);
     document.querySelector(config.selection.totalSelector).textContent = config.selection.formatTotal(total);
     config.selection.updateSummary?.({
       selected,
@@ -265,7 +271,7 @@ window.initCrud = function initCrud(config) {
       }
       tableBody.innerHTML = items.map((item) => `
         <tr>
-          ${config.selection ? `<td><input class="form-check-input crud-select" type="checkbox" data-id="${escapeHtml(item._id)}" aria-label="Odaberi ${escapeHtml(item.name)}" ${selected.has(String(item._id)) ? "checked" : ""} ${config.selection.value(item) === null ? "disabled" : ""}></td>` : ""}
+          ${config.selection ? `<td><input class="form-check-input crud-select" type="checkbox" data-id="${escapeHtml(item._id)}" aria-label="${escapeHtml(config.selection.checkLabel || "Odaberi")} ${escapeHtml(item.name)}" ${selected.has(String(item._id)) ? "checked" : ""} ${config.selection.value(item) === null ? "disabled" : ""}></td>` : ""}
           ${config.columns.map((column) => `<td>${escapeHtml(column.format
             ? column.format(item[column.name], item)
             : currencyFields.has(column.name)
