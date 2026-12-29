@@ -35,6 +35,9 @@ router.get("/invoices/:id", async (req, res, next) => {
     res.setHeader("Content-Disposition", `inline; filename="${item.number}.pdf"`);
     const doc = await createBusinessDocument("Račun", item.number, item.snapshot?.client || item.client, item.items, item, {
       businessSnapshot: item.snapshot?.business,
+      offerDetails: {
+        notes: item.notes,
+      },
       footer: "",
     });
     doc.pipe(res);
