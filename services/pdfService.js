@@ -141,8 +141,10 @@ async function createBusinessDocument(title, number, client, items, totals, extr
       standardTextBottom += height + 16;
     }
   }
-  doc.font("ErpSans").fontSize(9).fillColor("#4b5563")
-    .text(extra.footer || "Dokument je izračunat putem aplikacije i podliježe provjeri izdavatelja.", 50, 740, { width: 495, align: "center" });
+  if (extra.footer) {
+    doc.font("ErpSans").fontSize(9).fillColor("#4b5563")
+      .text(extra.footer, 50, 740, { width: 495, align: "center" });
+  }
   doc.end();
   return doc;
 }
