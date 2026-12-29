@@ -175,8 +175,50 @@ body {
 }
 .invoice-overview-paid { border-left: 4px solid #22c55e; }
 .invoice-overview-outstanding { border-left: 4px solid #f59e0b; }
+.equipment-missing-total {
+  margin-bottom: .75rem;
+  color: #1e293b;
+  font-size: 1.05rem;
+}
+.equipment-missing-total strong {
+  font-size: 1.25rem;
+  color: #dc2626;
+}
+.equipment-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .75rem;
+}
+.equipment-summary-card {
+  min-width: 0;
+  display: grid;
+  gap: .18rem;
+  padding: .75rem 1rem;
+  border: 1px solid #dbe5f1;
+  border-radius: .75rem;
+  background: #fff;
+  box-shadow: 0 .25rem .8rem rgb(15 23 42 / 5%);
+}
+.equipment-summary-card span {
+  color: #64748b;
+  font-size: .78rem;
+}
+.equipment-summary-card strong {
+  color: #1e293b;
+  overflow-wrap: anywhere;
+}
+.equipment-summary-missing,
+.equipment-summary-required-missing,
+.equipment-summary-optional-missing { border-left: 4px solid #ef4444; }
+.equipment-summary-owned,
+.equipment-summary-required-owned,
+.equipment-summary-optional-owned { border-left: 4px solid #22c55e; }
+@media (max-width: 991.98px) {
+  .equipment-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 575.98px) {
   .invoice-overview { grid-template-columns: 1fr; }
+  .equipment-summary { grid-template-columns: 1fr; }
 }
 .line-item-row > .col-md-3 { position: relative; }
 .service-search-results {
