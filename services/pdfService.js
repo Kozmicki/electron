@@ -120,8 +120,9 @@ async function createBusinessDocument(title, number, client, items, totals, extr
   doc.font("ErpSans").fontSize(10)
     .text(client?.name || extra.clientName || "-", 50, clientTop + 15)
     .text([client?.address, client?.postalCode, client?.city].filter(Boolean).join(", ") || "", 50, clientTop + 29)
-    .text([client?.oib ? `OIB: ${client.oib}` : "", client?.type ? `Vrsta: ${client.type}` : ""].filter(Boolean).join(" | ") || "", 50, clientTop + 43)
-    .text([client?.phone ? `Tel: ${client.phone}` : "", client?.email ? `E-mail: ${client.email}` : ""].filter(Boolean).join(" | ") || "", 50, clientTop + 57);
+    .text(client?.oib ? `OIB: ${client.oib}` : "", 50, clientTop + 43)
+    .text([client?.phone ? `Telefon: ${client.phone}` : "", client?.email ? `E-mail: ${client.email}` : ""].filter(Boolean).join(" | ") || "", 50, clientTop + 57)
+    .text(client?.notes ? `Napomena: ${client.notes}` : "", 50, clientTop + 71);
   const tableY = addTable(doc, items || [], extra.documentWarning ? 270 : 250);
   const offerDetailsBottom = addOfferDetails(doc, extra.offerDetails, tableY);
   const totalsY = offerDetailsBottom + 10;
