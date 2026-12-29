@@ -1,0 +1,1142 @@
+[
+  {
+    "name": "Izlazak na intervenciju - ponedjeljak do petak od 08:00 do 16:00",
+    "category": "Servis i intervencije",
+    "description": "",
+    "unit": "komad",
+    "laborPrice": "75.00",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Izlazak na intervenciju - ponedjeljak do petak nakon 16:00",
+    "category": "Servis i intervencije",
+    "description": "",
+    "unit": "komad",
+    "laborPrice": "100.00",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Izlazak na intervenciju - vikend",
+    "category": "Servis i intervencije",
+    "description": "",
+    "unit": "komad",
+    "laborPrice": "125.00",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Izlazak na intervenciju izvan otoka Krka",
+    "category": "Servis i intervencije",
+    "description": "",
+    "unit": "metar",
+    "laborPrice": "0.63",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Otklanjanje kvara",
+    "category": "Servis i intervencije",
+    "description": "",
+    "unit": "sat",
+    "laborPrice": "50.00",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Postavljanje temeljnog uzemljivača Fe/Zn 25x4 mm",
+    "category": "Uzemljenje i zaštita",
+    "description": "",
+    "unit": "metar",
+    "laborPrice": "20.00",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Postavljanje gromobrana - inox",
+    "category": "Uzemljenje i zaštita",
+    "description": "",
+    "unit": "metar",
+    "laborPrice": "20.00",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Postavljanje gromobrana - aluminij",
+    "category": "Uzemljenje i zaštita",
+    "description": "",
+    "unit": "metar",
+    "laborPrice": "19.00",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Ormarić za mjerni spoj",
+    "category": "Uzemljenje i zaštita",
+    "description": "",
+    "unit": "komad",
+    "laborPrice": "60.00",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Montaža mjernog / rastavnog spoja",
+    "category": "Uzemljenje i zaštita",
+    "description": "",
+    "unit": "komad",
+    "laborPrice": "35.00",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Štemanje i montaža razvodnog ormarića 12-24 modula",
+    "category": "Kompletne instalacije",
+    "description": "",
+    "unit": "komad",
+    "laborPrice": "160.00",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Štemanje i montaža razvodnog ormarića 36-48 modula",
+    "category": "Kompletne instalacije",
+    "description": "",
+    "unit": "komad",
+    "laborPrice": "180.00",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Štemanje i montaža razvodnog ormarića 60 modula",
+    "category": "Kompletne instalacije",
+    "description": "",
+    "unit": "komad",
+    "laborPrice": "200.00",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Štemanje i montaža razvodnog ormarića 60-120 modula",
+    "category": "Kompletne instalacije",
+    "description": "",
+    "unit": "komad",
+    "laborPrice": "440.00",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Štemanje i kabliranje novog izvoda jake struje (utičnice) - prosjek dužine do 8m",
+    "category": "Kompletne instalacije",
+    "description": "",
+    "unit": "komad",
+    "laborPrice": "52.00",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Štemanje i kabliranje novog izvoda jake struje (rasvjeta) - prosjek dužine do 8m",
+    "category": "Kompletne instalacije",
+    "description": "",
+    "unit": "komad",
+    "laborPrice": "51.00",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Štemanje i kabliranje novog izvoda za internet i antenski sustav (CAT.6 i COAX) - prosjek dužine do 10m",
+    "category": "Kompletne instalacije",
+    "description": "",
+    "unit": "komad",
+    "laborPrice": "95.00",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Štemanje i kabliranje izvoda preko 8m - 3x1,5mm",
+    "category": "Kompletne instalacije",
+    "description": "",
+    "unit": "metar",
+    "laborPrice": "7.00",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Štemanje i kabliranje izvoda preko 8m - 3x2,5mm",
+    "category": "Kompletne instalacije",
+    "description": "",
+    "unit": "metar",
+    "laborPrice": "8.00",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Štemanje i kabliranje izvoda - 5x1,5mm",
+    "category": "Kompletne instalacije",
+    "description": "",
+    "unit": "metar",
+    "laborPrice": "8.50",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Štemanje i kabliranje izvoda - 5x2,5mm",
+    "category": "Kompletne instalacije",
+    "description": "",
+    "unit": "metar",
+    "laborPrice": "10.00",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Štemanje i kabliranje izvoda - 3x4mm",
+    "category": "Kompletne instalacije",
+    "description": "",
+    "unit": "metar",
+    "laborPrice": "15.00",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Štemanje i kabliranje izvoda - 5x4mm",
+    "category": "Kompletne instalacije",
+    "description": "",
+    "unit": "metar",
+    "laborPrice": "17.00",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Štemanje i kabliranje izvoda - 3x6mm",
+    "category": "Kompletne instalacije",
+    "description": "",
+    "unit": "metar",
+    "laborPrice": "17.00",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Štemanje i kabliranje izvoda - 5x6mm",
+    "category": "Kompletne instalacije",
+    "description": "",
+    "unit": "metar",
+    "laborPrice": "24.00",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Štemanje i kabliranje izvoda - 3x10mm",
+    "category": "Kompletne instalacije",
+    "description": "",
+    "unit": "metar",
+    "laborPrice": "25.50",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Štemanje i kabliranje izvoda - 5x10mm",
+    "category": "Kompletne instalacije",
+    "description": "",
+    "unit": "metar",
+    "laborPrice": "32.50",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Štemanje i kabliranje izvoda - 5x16mm",
+    "category": "Kompletne instalacije",
+    "description": "",
+    "unit": "metar",
+    "laborPrice": "41.00",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Izrada otvora i montaža razvodnog ormarića 12-24 modula",
+    "category": "Kompletne instalacije",
+    "description": "",
+    "unit": "komad",
+    "laborPrice": "145.00",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Izrada otvora i montaža razvodnog ormarića 36-48 modula",
+    "category": "Kompletne instalacije",
+    "description": "",
+    "unit": "komad",
+    "laborPrice": "160.00",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Izrada otvora i montaža razvodnog ormarića 60 modula",
+    "category": "Kompletne instalacije",
+    "description": "",
+    "unit": "komad",
+    "laborPrice": "180.00",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Izrada otvora i montaža razvodnog ormarića 60-120 modula",
+    "category": "Kompletne instalacije",
+    "description": "",
+    "unit": "komad",
+    "laborPrice": "395.00",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Izrada otvora i kabliranje novog izvoda jake struje (utičnice) - prosjek dužine do 8m",
+    "category": "Kompletne instalacije",
+    "description": "",
+    "unit": "komad",
+    "laborPrice": "47.00",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Izrada otvora i kabliranje novog izvoda jake struje (rasvjeta) - prosjek dužine do 8m",
+    "category": "Kompletne instalacije",
+    "description": "",
+    "unit": "komad",
+    "laborPrice": "46.00",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Izrada otvora i kabliranje novog izvoda za internet i antenski sustav (CAT.6 i COAX) -prosjek dužine do 10m",
+    "category": "Kompletne instalacije",
+    "description": "",
+    "unit": "komad",
+    "laborPrice": "86.00",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Izrada otvora i kabliranje izvoda preko 8m - 3x1,5mm",
+    "category": "Kompletne instalacije",
+    "description": "",
+    "unit": "metar",
+    "laborPrice": "6.30",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Izrada otvora i kabliranje izvoda preko 8m - 3x2,5mm",
+    "category": "Kompletne instalacije",
+    "description": "",
+    "unit": "metar",
+    "laborPrice": "7.20",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Izrada otvora i kabliranje izvoda - 5x1,5mm",
+    "category": "Kompletne instalacije",
+    "description": "",
+    "unit": "metar",
+    "laborPrice": "7.65",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Izrada otvora i kabliranje izvoda - 5x2,5mm",
+    "category": "Kompletne instalacije",
+    "description": "",
+    "unit": "metar",
+    "laborPrice": "9.00",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Izrada otvora i kabliranje izvoda - 3x4mm",
+    "category": "Kompletne instalacije",
+    "description": "",
+    "unit": "metar",
+    "laborPrice": "13.50",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Izrada otvora i kabliranje izvoda - 5x4mm",
+    "category": "Kompletne instalacije",
+    "description": "",
+    "unit": "metar",
+    "laborPrice": "15.30",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Izrada otvora i kabliranje izvoda - 3x6mm",
+    "category": "Kompletne instalacije",
+    "description": "",
+    "unit": "metar",
+    "laborPrice": "15.30",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Izrada otvora i kabliranje izvoda - 5x6mm",
+    "category": "Kompletne instalacije",
+    "description": "",
+    "unit": "metar",
+    "laborPrice": "21.60",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Izrada otvora i kabliranje izvoda - 3x10mm",
+    "category": "Kompletne instalacije",
+    "description": "",
+    "unit": "metar",
+    "laborPrice": "22.95",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Izrada otvora i kabliranje izvoda - 5x10mm",
+    "category": "Kompletne instalacije",
+    "description": "",
+    "unit": "metar",
+    "laborPrice": "29.25",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Izrada otvora i kabliranje izvoda - 5x16mm",
+    "category": "Kompletne instalacije",
+    "description": "",
+    "unit": "metar",
+    "laborPrice": "36.90",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Polaganje izvoda u postojeći kanal - 3x4mm",
+    "category": "Kompletne instalacije",
+    "description": "",
+    "unit": "metar",
+    "laborPrice": "10.00",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Polaganje izvoda u postojeći kanal - 5x4mm",
+    "category": "Kompletne instalacije",
+    "description": "",
+    "unit": "metar",
+    "laborPrice": "12.00",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Polaganje izvoda u postojeći kanal - 3x6mm",
+    "category": "Kompletne instalacije",
+    "description": "",
+    "unit": "metar",
+    "laborPrice": "12.00",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Polaganje izvoda u postojeći kanal - 5x6mm",
+    "category": "Kompletne instalacije",
+    "description": "",
+    "unit": "metar",
+    "laborPrice": "19.00",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Polaganje izvoda u postojeći kanal - 3x10mm",
+    "category": "Kompletne instalacije",
+    "description": "",
+    "unit": "metar",
+    "laborPrice": "19.00",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Polaganje izvoda u postojeći kanal - 5x10mm",
+    "category": "Kompletne instalacije",
+    "description": "",
+    "unit": "metar",
+    "laborPrice": "26.00",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Polaganje izvoda u postojeći kanal - 5x16mm",
+    "category": "Kompletne instalacije",
+    "description": "",
+    "unit": "metar",
+    "laborPrice": "32.00",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Semiranje i kompletno spajanje razvodnog ormara 12 modula",
+    "category": "Završna montaža",
+    "description": "",
+    "unit": "komad",
+    "laborPrice": "623.75",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Semiranje i kompletno spajanje razvodnog ormara 24 modula",
+    "category": "Završna montaža",
+    "description": "",
+    "unit": "komad",
+    "laborPrice": "685.00",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Semiranje i kompletno spajanje razvodnog ormara 36 modula",
+    "category": "Završna montaža",
+    "description": "",
+    "unit": "komad",
+    "laborPrice": "748.75",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Semiranje i kompletno spajanje razvodnog ormara 48 modula",
+    "category": "Završna montaža",
+    "description": "",
+    "unit": "komad",
+    "laborPrice": "850.00",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Semiranje i kompletno spajanje razvodnog ormara 60 modula",
+    "category": "Završna montaža",
+    "description": "",
+    "unit": "komad",
+    "laborPrice": "950.00",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Sređivanje i spajanje komunikacijskog ormara do 12 priključaka",
+    "category": "Završna montaža",
+    "description": "",
+    "unit": "komad",
+    "laborPrice": "180.00",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Sređivanje i spajanje komunikacijskog ormara 13-24 priključaka",
+    "category": "Završna montaža",
+    "description": "",
+    "unit": "komad",
+    "laborPrice": "260.00",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Montaža utičnica i prekidača",
+    "category": "Završna montaža",
+    "description": "",
+    "unit": "komad",
+    "laborPrice": "18.75",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Montaža i spajanje stropnih lampi",
+    "category": "Završna montaža",
+    "description": "",
+    "unit": "komad",
+    "laborPrice": "31.25",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Montaža i spajanje zidnih lampi",
+    "category": "Završna montaža",
+    "description": "",
+    "unit": "komad",
+    "laborPrice": "31.25",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Montaža i spajanje visećih rasvjetnih tijela",
+    "category": "Završna montaža",
+    "description": "",
+    "unit": "komad",
+    "laborPrice": "35.00",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Montaža i spajanje sigurnosne (panik) rasvjete",
+    "category": "Završna montaža",
+    "description": "",
+    "unit": "komad",
+    "laborPrice": "31.25",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Montaža i spajanje luksomata i osjetnika",
+    "category": "Završna montaža",
+    "description": "",
+    "unit": "komad",
+    "laborPrice": "31.25",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Montaža i spajanje senzora pokreta/prisutnosti",
+    "category": "Završna montaža",
+    "description": "",
+    "unit": "komad",
+    "laborPrice": "31.25",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Montaža i spajanje ventilatora",
+    "category": "Završna montaža",
+    "description": "",
+    "unit": "komad",
+    "laborPrice": "50.00",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Montaža i umrežavanje videonadzorne kamere",
+    "category": "Završna montaža",
+    "description": "",
+    "unit": "komad",
+    "laborPrice": "180.00",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Montaža i spajanje audio portafona - osnovna izvedba",
+    "category": "Završna montaža",
+    "description": "",
+    "unit": "komad",
+    "laborPrice": "230.00",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Montaža i spajanje video portafona - osnovna izvedba",
+    "category": "Završna montaža",
+    "description": "",
+    "unit": "komad",
+    "laborPrice": "310.00",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Montaža i spajanje alarmnog sustava",
+    "category": "Završna montaža",
+    "description": "",
+    "unit": "metar",
+    "laborPrice": "31.25",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Ugradnja profila za LED traku u beton/ciglu",
+    "category": "Završna montaža",
+    "description": "",
+    "unit": "metar",
+    "laborPrice": "50.00",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Montaža i spajanje LED trake",
+    "category": "Završna montaža",
+    "description": "",
+    "unit": "metar",
+    "laborPrice": "60.00",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Montaža i spajanje indukcijske ploče / električne pećnice",
+    "category": "Završna montaža",
+    "description": "",
+    "unit": "komad",
+    "laborPrice": "32.00",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Montaža i spajanje Shelly modula",
+    "category": "Završna montaža",
+    "description": "",
+    "unit": "komad",
+    "laborPrice": "65.00",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Montaža i spajanje punjača za EV",
+    "category": "Završna montaža",
+    "description": "",
+    "unit": "komad",
+    "laborPrice": "120.00",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Polaganje zaštitne instalacijske cijevi Ø25–32 mm",
+    "category": "Kompletne instalacije",
+    "description": "",
+    "unit": "metar",
+    "laborPrice": "3.50",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Polaganje zaštitne instalacijske cijevi Ø40–63 mm",
+    "category": "Kompletne instalacije",
+    "description": "",
+    "unit": "metar",
+    "laborPrice": "4.50",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Montaža nadžbukne instalacijske cijevi na fasadu",
+    "category": "Kompletne instalacije",
+    "description": "",
+    "unit": "metar",
+    "laborPrice": "10.00",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Iskop i zatrpavanje kabelskog rovaprema opseguprema opsegumMontaža i spajanje fasadnih lampi",
+    "category": "Kompletne instalacije",
+    "description": "",
+    "unit": "komad",
+    "laborPrice": "56.25",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Montaža i spajanje ugradne podne svjetiljke",
+    "category": "Kompletne instalacije",
+    "description": "",
+    "unit": "komad",
+    "laborPrice": "45.00",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Montaža i spajanje vanjske utičnice IP65/IP66 - jednostruke",
+    "category": "Kompletne instalacije",
+    "description": "",
+    "unit": "komad",
+    "laborPrice": "35.00",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Montaža i spajanje vanjske utičnice IP65/IP66 - dvostruke",
+    "category": "Kompletne instalacije",
+    "description": "",
+    "unit": "komad",
+    "laborPrice": "40.00",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Montaža i spajanje vanjske CEE utičnice (400 V / 16 A)",
+    "category": "Kompletne instalacije",
+    "description": "",
+    "unit": "komad",
+    "laborPrice": "45.00",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Montaža i spajanje vanjske CEE utičnice (400 V / 32 A)",
+    "category": "Kompletne instalacije",
+    "description": "",
+    "unit": "komad",
+    "laborPrice": "55.00",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Montaža i spajanje manjeg vanjskog razvodnog ormarića",
+    "category": "Kompletne instalacije",
+    "description": "",
+    "unit": "komad",
+    "laborPrice": "220.00",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Postavljanje el. podnog grijanja u estrihu",
+    "category": "Kompletne instalacije",
+    "description": "",
+    "unit": "kvadratni metar",
+    "laborPrice": "47.50",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Postavljanje el. podnog grijanja ispod keramike",
+    "category": "Kompletne instalacije",
+    "description": "",
+    "unit": "kvadratni metar",
+    "laborPrice": "75.00",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Montaža i spajanje Wi-Fi termostata",
+    "category": "Kompletne instalacije",
+    "description": "",
+    "unit": "komad",
+    "laborPrice": "175.00",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Dodatni radovi koji nisu obuhvaćeni troškovnikom",
+    "category": "Servis i održavanje",
+    "description": "",
+    "unit": "sat",
+    "laborPrice": "62.50",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "po električaruIdentifikacija i označavanje postojećih strujnih krugova",
+    "category": "Servis i održavanje",
+    "description": "",
+    "unit": "sat",
+    "laborPrice": "70.00",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "(kada nije riječ o novogradnji ili kompletnoj adaptaciji)Demontaža starog, montaža i spajanje novog razvodnog ormarića 12-24 modula",
+    "category": "Servis i održavanje",
+    "description": "",
+    "unit": "komad",
+    "laborPrice": "875.00",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Demontaža starog, montaža i spajanje novog razvodnog ormarića 36-48 modula",
+    "category": "Servis i održavanje",
+    "description": "",
+    "unit": "komad",
+    "laborPrice": "1125.00",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Demontaža starog, montaža i spajanje novog razvodnog ormarića 60 modula",
+    "category": "Servis i održavanje",
+    "description": "",
+    "unit": "komad",
+    "laborPrice": "1375.00",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Zamjena obične FID sklopke - monofazna",
+    "category": "Servis i održavanje",
+    "description": "",
+    "unit": "komad",
+    "laborPrice": "70.00",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Zamjena obične FID sklopke - trofazna",
+    "category": "Servis i održavanje",
+    "description": "",
+    "unit": "komad",
+    "laborPrice": "100.00",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Demontaža rasvjetnog tijela",
+    "category": "Servis i održavanje",
+    "description": "",
+    "unit": "komad",
+    "laborPrice": "12.50",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Montaža rasvjetnog tijela25,00 € - 35,00 €32,00 € - 40,00 €komPreseljenje / dodavanje rasvjetnog tijela (štemanje - strop) - do 3m",
+    "category": "Servis i održavanje",
+    "description": "",
+    "unit": "komad",
+    "laborPrice": "70.00",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Preseljenje / dodavanje rasvjetnog tijela (nadžukna kanalica) - do 3m",
+    "category": "Servis i održavanje",
+    "description": "",
+    "unit": "komad",
+    "laborPrice": "65.00",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Preseljenje / dodavanje rasvjetnog tijela (štemanje - strop) - od 3m nadalje",
+    "category": "Servis i održavanje",
+    "description": "",
+    "unit": "metar",
+    "laborPrice": "12.50",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Preseljenje / dodavanje rasvjetnog tijela (nadžukna kanalica) - od 3m nadalje",
+    "category": "Servis i održavanje",
+    "description": "",
+    "unit": "metar",
+    "laborPrice": "10.00",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Preseljenje / dodavanje utičnice (štemanje) - do 3m",
+    "category": "Servis i održavanje",
+    "description": "",
+    "unit": "komad",
+    "laborPrice": "62.50",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Preseljenje / dodavanje utičnice (nadžbukna kanalica) - do 3m",
+    "category": "Servis i održavanje",
+    "description": "",
+    "unit": "komad",
+    "laborPrice": "50.00",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Preseljenje / dodavanje utičnice (štemanje) - od 3m nadalje",
+    "category": "Servis i održavanje",
+    "description": "",
+    "unit": "metar",
+    "laborPrice": "12.50",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Preseljenje / dodavanje utičnice (nadžbukna kanalica) - od 3m nadalje",
+    "category": "Servis i održavanje",
+    "description": "",
+    "unit": "metar",
+    "laborPrice": "10.00",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Montaža utičnice - jednostruka",
+    "category": "Servis i održavanje",
+    "description": "",
+    "unit": "komad",
+    "laborPrice": "25.00",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Montaža utičnice - dvostruka",
+    "category": "Servis i održavanje",
+    "description": "",
+    "unit": "komad",
+    "laborPrice": "30.00",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Sanacija oštećenog instalacijskog kabelaprema opseguprema opsegukplOtklanjanje nepravilnosti u postojećem razvodnom ormaru",
+    "category": "Servis i održavanje",
+    "description": "",
+    "unit": "sat",
+    "laborPrice": "62.50",
+    "materialPrice": "0",
+    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "active": true
+  },
+  {
+    "name": "Izlazak na teren radi pregleda instalacija i izrade ponude",
+    "category": "Servis i intervencije",
+    "description": "",
+    "unit": "komad",
+    "laborPrice": "0",
+    "materialPrice": "0",
+    "note": "Besplatno.",
+    "active": true
+  },
+  {
+    "name": "Iskop i zatrpavanje kabelskog rova",
+    "category": "Kompletne instalacije",
+    "description": "",
+    "unit": "metar",
+    "laborPrice": "0",
+    "materialPrice": "0",
+    "note": "Cijena prema opsegu.",
+    "active": true
+  },
+  {
+    "name": "Demontaža postojećih elektroinstalacija",
+    "category": "Demontaža",
+    "description": "",
+    "unit": "komplet",
+    "laborPrice": "0",
+    "materialPrice": "0",
+    "note": "Cijena prema opsegu.",
+    "active": true
+  },
+  {
+    "name": "Rad na visini uz posebnu opremu",
+    "category": "Servis i intervencije",
+    "description": "",
+    "unit": "komplet",
+    "laborPrice": "0",
+    "materialPrice": "0",
+    "note": "Cijena prema opsegu i usluzi.",
+    "active": true
+  },
+  {
+    "name": "Sanacija oštećenog instalacijskog kabla",
+    "category": "Servis i intervencije",
+    "description": "",
+    "unit": "komplet",
+    "laborPrice": "0",
+    "materialPrice": "0",
+    "note": "Cijena prema opsegu.",
+    "active": true
+  }
+]
