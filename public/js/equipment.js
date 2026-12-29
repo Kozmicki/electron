@@ -143,5 +143,14 @@ if (grandTotal) {
 window.setEquipmentFilters = (priority, ownership) => {
   equipmentPriorityFilter = priority || "";
   equipmentOwnershipFilter = ownership || "";
+  document.querySelectorAll?.(".equipment-summary-card")?.forEach((card) => {
+    const matchesPriority = (card.dataset.equipmentPriority || "") === equipmentPriorityFilter;
+    const matchesOwnership = (card.dataset.equipmentOwnership || "") === equipmentOwnershipFilter;
+    card.classList.toggle("is-active", matchesPriority && matchesOwnership);
+  });
+  document.querySelector(".equipment-grand-total")?.classList.toggle(
+    "is-active",
+    !equipmentPriorityFilter && !equipmentOwnershipFilter,
+  );
   window.reloadCrudList?.();
 };
