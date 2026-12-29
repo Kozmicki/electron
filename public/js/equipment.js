@@ -130,3 +130,22 @@ document.querySelectorAll?.("[data-equipment-priority]").forEach((card) => {
     }
   });
 });
+
+const grandTotal = document.querySelector(".equipment-grand-total");
+if (grandTotal) {
+  const resetFilters = () => {
+    const priorityFilter = document.querySelector("#priority-filter");
+    const ownershipFilter = document.querySelector("#ownership-filter");
+    if (!priorityFilter || !ownershipFilter) return;
+    priorityFilter.value = "";
+    ownershipFilter.value = "";
+    ownershipFilter.dispatchEvent(new Event("change", { bubbles: true }));
+  };
+  grandTotal.addEventListener("click", resetFilters);
+  grandTotal.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      resetFilters();
+    }
+  });
+}

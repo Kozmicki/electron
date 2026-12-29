@@ -190,6 +190,14 @@ body {
   border-radius: .75rem;
   background: #f8fafc;
   white-space: nowrap;
+  cursor: pointer;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.equipment-grand-total:hover,
+.equipment-grand-total:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 .55rem 1.25rem rgb(15 23 42 / 16%);
+  outline: none;
 }
 .equipment-grand-total span { color: #475569; font-weight: 650; }
 .equipment-grand-total strong { color: #1e293b; }
