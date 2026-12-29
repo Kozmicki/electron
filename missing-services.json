@@ -6,7 +6,7 @@
     "unit": "komad",
     "laborPrice": "75.00",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Dolazak i izvođenje navedene intervencije u navedenom vremenu.",
     "active": true
   },
   {
@@ -16,7 +16,7 @@
     "unit": "komad",
     "laborPrice": "100.00",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Dolazak i izvođenje navedene intervencije u navedenom vremenu.",
     "active": true
   },
   {
@@ -26,17 +26,17 @@
     "unit": "komad",
     "laborPrice": "125.00",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Dolazak i izvođenje navedene intervencije u navedenom vremenu.",
     "active": true
   },
   {
     "name": "Izlazak na intervenciju izvan otoka Krka",
     "category": "Servis i intervencije",
     "description": "",
-    "unit": "metar",
+    "unit": "komad",
     "laborPrice": "0.63",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Dolazak i izvođenje navedene intervencije u navedenom vremenu.",
     "active": true
   },
   {
@@ -46,7 +46,7 @@
     "unit": "sat",
     "laborPrice": "50.00",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Traženje uzroka i otklanjanje kvara; materijal se obračunava zasebno ako nije uključen.",
     "active": true
   },
   {
@@ -56,7 +56,7 @@
     "unit": "metar",
     "laborPrice": "20.00",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Obračun usluge po obračunskom metru.",
     "active": true
   },
   {
@@ -66,7 +66,7 @@
     "unit": "metar",
     "laborPrice": "20.00",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Postavljanje i priključivanje zaštitnog uzemljivačkog elementa.",
     "active": true
   },
   {
@@ -76,7 +76,7 @@
     "unit": "metar",
     "laborPrice": "19.00",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Postavljanje i priključivanje zaštitnog uzemljivačkog elementa.",
     "active": true
   },
   {
@@ -86,7 +86,7 @@
     "unit": "komad",
     "laborPrice": "60.00",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Izvođenje navedene elektroinstalaterske usluge po komadu.",
     "active": true
   },
   {
@@ -96,7 +96,7 @@
     "unit": "komad",
     "laborPrice": "35.00",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Izvođenje navedene elektroinstalaterske usluge po komadu.",
     "active": true
   },
   {
@@ -106,7 +106,7 @@
     "unit": "komad",
     "laborPrice": "160.00",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Štemanje, postavljanje i završno kabliranje prema navedenom presjeku i dužini.",
     "active": true
   },
   {
@@ -116,7 +116,7 @@
     "unit": "komad",
     "laborPrice": "180.00",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Štemanje, postavljanje i završno kabliranje prema navedenom presjeku i dužini.",
     "active": true
   },
   {
@@ -126,7 +126,7 @@
     "unit": "komad",
     "laborPrice": "200.00",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Štemanje, postavljanje i završno kabliranje prema navedenom presjeku i dužini.",
     "active": true
   },
   {
@@ -136,7 +136,7 @@
     "unit": "komad",
     "laborPrice": "440.00",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Štemanje, postavljanje i završno kabliranje prema navedenom presjeku i dužini.",
     "active": true
   },
   {
@@ -146,7 +146,7 @@
     "unit": "komad",
     "laborPrice": "52.00",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Štemanje, postavljanje i završno kabliranje prema navedenom presjeku i dužini.",
     "active": true
   },
   {
@@ -156,7 +156,7 @@
     "unit": "komad",
     "laborPrice": "51.00",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Štemanje, postavljanje i završno kabliranje prema navedenom presjeku i dužini.",
     "active": true
   },
   {
@@ -166,7 +166,7 @@
     "unit": "komad",
     "laborPrice": "95.00",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Štemanje, postavljanje i završno kabliranje prema navedenom presjeku i dužini.",
     "active": true
   },
   {
@@ -176,7 +176,7 @@
     "unit": "metar",
     "laborPrice": "7.00",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Štemanje, postavljanje i završno kabliranje prema navedenom presjeku i dužini.",
     "active": true
   },
   {
@@ -186,7 +186,7 @@
     "unit": "metar",
     "laborPrice": "8.00",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Štemanje, postavljanje i završno kabliranje prema navedenom presjeku i dužini.",
     "active": true
   },
   {
@@ -196,7 +196,7 @@
     "unit": "metar",
     "laborPrice": "8.50",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Štemanje, postavljanje i završno kabliranje prema navedenom presjeku i dužini.",
     "active": true
   },
   {
@@ -206,7 +206,7 @@
     "unit": "metar",
     "laborPrice": "10.00",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Štemanje, postavljanje i završno kabliranje prema navedenom presjeku i dužini.",
     "active": true
   },
   {
@@ -216,7 +216,7 @@
     "unit": "metar",
     "laborPrice": "15.00",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Štemanje, postavljanje i završno kabliranje prema navedenom presjeku i dužini.",
     "active": true
   },
   {
@@ -226,7 +226,7 @@
     "unit": "metar",
     "laborPrice": "17.00",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Štemanje, postavljanje i završno kabliranje prema navedenom presjeku i dužini.",
     "active": true
   },
   {
@@ -236,7 +236,7 @@
     "unit": "metar",
     "laborPrice": "17.00",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Štemanje, postavljanje i završno kabliranje prema navedenom presjeku i dužini.",
     "active": true
   },
   {
@@ -246,7 +246,7 @@
     "unit": "metar",
     "laborPrice": "24.00",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Štemanje, postavljanje i završno kabliranje prema navedenom presjeku i dužini.",
     "active": true
   },
   {
@@ -256,7 +256,7 @@
     "unit": "metar",
     "laborPrice": "25.50",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Štemanje, postavljanje i završno kabliranje prema navedenom presjeku i dužini.",
     "active": true
   },
   {
@@ -266,7 +266,7 @@
     "unit": "metar",
     "laborPrice": "32.50",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Štemanje, postavljanje i završno kabliranje prema navedenom presjeku i dužini.",
     "active": true
   },
   {
@@ -276,7 +276,7 @@
     "unit": "metar",
     "laborPrice": "41.00",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Štemanje, postavljanje i završno kabliranje prema navedenom presjeku i dužini.",
     "active": true
   },
   {
@@ -286,7 +286,7 @@
     "unit": "komad",
     "laborPrice": "145.00",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Montaža, ožičenje i spajanje razvodnog ormara prema navedenom broju modula.",
     "active": true
   },
   {
@@ -296,7 +296,7 @@
     "unit": "komad",
     "laborPrice": "160.00",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Montaža, ožičenje i spajanje razvodnog ormara prema navedenom broju modula.",
     "active": true
   },
   {
@@ -306,7 +306,7 @@
     "unit": "komad",
     "laborPrice": "180.00",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Montaža, ožičenje i spajanje razvodnog ormara prema navedenom broju modula.",
     "active": true
   },
   {
@@ -316,7 +316,7 @@
     "unit": "komad",
     "laborPrice": "395.00",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Montaža, ožičenje i spajanje razvodnog ormara prema navedenom broju modula.",
     "active": true
   },
   {
@@ -326,7 +326,7 @@
     "unit": "komad",
     "laborPrice": "47.00",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Izvođenje navedene elektroinstalaterske usluge po komadu.",
     "active": true
   },
   {
@@ -336,7 +336,7 @@
     "unit": "komad",
     "laborPrice": "46.00",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Montaža i spajanje rasvjetnog elementa; materijal se obračunava prema ugovoru ako nije uključen.",
     "active": true
   },
   {
@@ -346,7 +346,7 @@
     "unit": "komad",
     "laborPrice": "86.00",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Izvođenje navedene elektroinstalaterske usluge po komadu.",
     "active": true
   },
   {
@@ -356,7 +356,7 @@
     "unit": "metar",
     "laborPrice": "6.30",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Obračun usluge po obračunskom metru.",
     "active": true
   },
   {
@@ -366,7 +366,7 @@
     "unit": "metar",
     "laborPrice": "7.20",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Obračun usluge po obračunskom metru.",
     "active": true
   },
   {
@@ -376,7 +376,7 @@
     "unit": "metar",
     "laborPrice": "7.65",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Obračun usluge po obračunskom metru.",
     "active": true
   },
   {
@@ -386,7 +386,7 @@
     "unit": "metar",
     "laborPrice": "9.00",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Obračun usluge po obračunskom metru.",
     "active": true
   },
   {
@@ -396,7 +396,7 @@
     "unit": "metar",
     "laborPrice": "13.50",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Obračun usluge po obračunskom metru.",
     "active": true
   },
   {
@@ -406,7 +406,7 @@
     "unit": "metar",
     "laborPrice": "15.30",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Obračun usluge po obračunskom metru.",
     "active": true
   },
   {
@@ -416,7 +416,7 @@
     "unit": "metar",
     "laborPrice": "15.30",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Obračun usluge po obračunskom metru.",
     "active": true
   },
   {
@@ -426,7 +426,7 @@
     "unit": "metar",
     "laborPrice": "21.60",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Obračun usluge po obračunskom metru.",
     "active": true
   },
   {
@@ -436,7 +436,7 @@
     "unit": "metar",
     "laborPrice": "22.95",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Obračun usluge po obračunskom metru.",
     "active": true
   },
   {
@@ -446,7 +446,7 @@
     "unit": "metar",
     "laborPrice": "29.25",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Obračun usluge po obračunskom metru.",
     "active": true
   },
   {
@@ -456,7 +456,7 @@
     "unit": "metar",
     "laborPrice": "36.90",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Obračun usluge po obračunskom metru.",
     "active": true
   },
   {
@@ -466,7 +466,7 @@
     "unit": "metar",
     "laborPrice": "10.00",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Polaganje i provlačenje navedenog instalacijskog vodiva.",
     "active": true
   },
   {
@@ -476,7 +476,7 @@
     "unit": "metar",
     "laborPrice": "12.00",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Polaganje i provlačenje navedenog instalacijskog vodiva.",
     "active": true
   },
   {
@@ -486,7 +486,7 @@
     "unit": "metar",
     "laborPrice": "12.00",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Polaganje i provlačenje navedenog instalacijskog vodiva.",
     "active": true
   },
   {
@@ -496,7 +496,7 @@
     "unit": "metar",
     "laborPrice": "19.00",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Polaganje i provlačenje navedenog instalacijskog vodiva.",
     "active": true
   },
   {
@@ -506,7 +506,7 @@
     "unit": "metar",
     "laborPrice": "19.00",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Polaganje i provlačenje navedenog instalacijskog vodiva.",
     "active": true
   },
   {
@@ -516,7 +516,7 @@
     "unit": "metar",
     "laborPrice": "26.00",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Polaganje i provlačenje navedenog instalacijskog vodiva.",
     "active": true
   },
   {
@@ -526,7 +526,7 @@
     "unit": "metar",
     "laborPrice": "32.00",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Polaganje i provlačenje navedenog instalacijskog vodiva.",
     "active": true
   },
   {
@@ -536,7 +536,7 @@
     "unit": "komad",
     "laborPrice": "623.75",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Montaža, ožičenje i spajanje razvodnog ormara prema navedenom broju modula.",
     "active": true
   },
   {
@@ -546,7 +546,7 @@
     "unit": "komad",
     "laborPrice": "685.00",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Montaža, ožičenje i spajanje razvodnog ormara prema navedenom broju modula.",
     "active": true
   },
   {
@@ -556,7 +556,7 @@
     "unit": "komad",
     "laborPrice": "748.75",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Montaža, ožičenje i spajanje razvodnog ormara prema navedenom broju modula.",
     "active": true
   },
   {
@@ -566,7 +566,7 @@
     "unit": "komad",
     "laborPrice": "850.00",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Montaža, ožičenje i spajanje razvodnog ormara prema navedenom broju modula.",
     "active": true
   },
   {
@@ -576,7 +576,7 @@
     "unit": "komad",
     "laborPrice": "950.00",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Montaža, ožičenje i spajanje razvodnog ormara prema navedenom broju modula.",
     "active": true
   },
   {
@@ -586,7 +586,7 @@
     "unit": "komad",
     "laborPrice": "180.00",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Izvođenje navedene elektroinstalaterske usluge po komadu.",
     "active": true
   },
   {
@@ -596,7 +596,7 @@
     "unit": "komad",
     "laborPrice": "260.00",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Izvođenje navedene elektroinstalaterske usluge po komadu.",
     "active": true
   },
   {
@@ -606,7 +606,7 @@
     "unit": "komad",
     "laborPrice": "18.75",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Montaža i spajanje utičnice uz standardni program.",
     "active": true
   },
   {
@@ -616,7 +616,7 @@
     "unit": "komad",
     "laborPrice": "31.25",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Montaža i spajanje rasvjetnog elementa; materijal se obračunava prema ugovoru ako nije uključen.",
     "active": true
   },
   {
@@ -626,7 +626,7 @@
     "unit": "komad",
     "laborPrice": "31.25",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Montaža i spajanje rasvjetnog elementa; materijal se obračunava prema ugovoru ako nije uključen.",
     "active": true
   },
   {
@@ -636,7 +636,7 @@
     "unit": "komad",
     "laborPrice": "35.00",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Montaža i spajanje rasvjetnog elementa; materijal se obračunava prema ugovoru ako nije uključen.",
     "active": true
   },
   {
@@ -646,7 +646,7 @@
     "unit": "komad",
     "laborPrice": "31.25",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Montaža i spajanje rasvjetnog elementa; materijal se obračunava prema ugovoru ako nije uključen.",
     "active": true
   },
   {
@@ -656,7 +656,7 @@
     "unit": "komad",
     "laborPrice": "31.25",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Izvođenje navedene elektroinstalaterske usluge po komadu.",
     "active": true
   },
   {
@@ -666,7 +666,7 @@
     "unit": "komad",
     "laborPrice": "31.25",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Izvođenje navedene elektroinstalaterske usluge po komadu.",
     "active": true
   },
   {
@@ -676,7 +676,7 @@
     "unit": "komad",
     "laborPrice": "50.00",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Izvođenje navedene elektroinstalaterske usluge po komadu.",
     "active": true
   },
   {
@@ -686,7 +686,7 @@
     "unit": "komad",
     "laborPrice": "180.00",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Montaža i spajanje nadzornog ili komunikacijskog uređaja.",
     "active": true
   },
   {
@@ -696,7 +696,7 @@
     "unit": "komad",
     "laborPrice": "230.00",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Montaža i spajanje sustava portafona.",
     "active": true
   },
   {
@@ -706,7 +706,7 @@
     "unit": "komad",
     "laborPrice": "310.00",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Montaža i spajanje nadzornog ili komunikacijskog uređaja.",
     "active": true
   },
   {
@@ -716,7 +716,7 @@
     "unit": "metar",
     "laborPrice": "31.25",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Montaža i spajanje elementa alarmnog sustava.",
     "active": true
   },
   {
@@ -726,7 +726,7 @@
     "unit": "metar",
     "laborPrice": "50.00",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Montaža i spajanje LED sustava prema navedenoj dužini.",
     "active": true
   },
   {
@@ -736,7 +736,7 @@
     "unit": "metar",
     "laborPrice": "60.00",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Montaža i spajanje LED sustava prema navedenoj dužini.",
     "active": true
   },
   {
@@ -746,7 +746,7 @@
     "unit": "komad",
     "laborPrice": "32.00",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Izvođenje navedene elektroinstalaterske usluge po komadu.",
     "active": true
   },
   {
@@ -756,7 +756,7 @@
     "unit": "komad",
     "laborPrice": "65.00",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Izvođenje navedene elektroinstalaterske usluge po komadu.",
     "active": true
   },
   {
@@ -766,7 +766,7 @@
     "unit": "komad",
     "laborPrice": "120.00",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Montaža i spajanje punjača; uređaj i posebni materijal obračunavaju se prema dogovoru ako nisu uključen.",
     "active": true
   },
   {
@@ -776,7 +776,7 @@
     "unit": "metar",
     "laborPrice": "3.50",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Polaganje zaštitne ili instalacijske cijevi.",
     "active": true
   },
   {
@@ -786,7 +786,7 @@
     "unit": "metar",
     "laborPrice": "4.50",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Polaganje zaštitne ili instalacijske cijevi.",
     "active": true
   },
   {
@@ -796,7 +796,7 @@
     "unit": "metar",
     "laborPrice": "10.00",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Polaganje zaštitne ili instalacijske cijevi.",
     "active": true
   },
   {
@@ -806,7 +806,7 @@
     "unit": "komad",
     "laborPrice": "56.25",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Iskop i zatvaranje kabelskog rova prema stvarnom opsegu radova.",
     "active": true
   },
   {
@@ -816,7 +816,7 @@
     "unit": "komad",
     "laborPrice": "45.00",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Montaža i spajanje rasvjetnog elementa; materijal se obračunava prema ugovoru ako nije uključen.",
     "active": true
   },
   {
@@ -826,7 +826,7 @@
     "unit": "komad",
     "laborPrice": "35.00",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Izvođenje navedene elektroinstalaterske usluge po komadu.",
     "active": true
   },
   {
@@ -836,7 +836,7 @@
     "unit": "komad",
     "laborPrice": "40.00",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Izvođenje navedene elektroinstalaterske usluge po komadu.",
     "active": true
   },
   {
@@ -846,7 +846,7 @@
     "unit": "komad",
     "laborPrice": "45.00",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Izvođenje navedene elektroinstalaterske usluge po komadu.",
     "active": true
   },
   {
@@ -856,7 +856,7 @@
     "unit": "komad",
     "laborPrice": "55.00",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Izvođenje navedene elektroinstalaterske usluge po komadu.",
     "active": true
   },
   {
@@ -866,7 +866,7 @@
     "unit": "komad",
     "laborPrice": "220.00",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Montaža, ožičenje i spajanje razvodnog ormara prema navedenom broju modula.",
     "active": true
   },
   {
@@ -876,7 +876,7 @@
     "unit": "kvadratni metar",
     "laborPrice": "47.50",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Postavljanje i priključivanje sustava električnog podnog grijanja.",
     "active": true
   },
   {
@@ -886,7 +886,7 @@
     "unit": "kvadratni metar",
     "laborPrice": "75.00",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Postavljanje i priključivanje sustava električnog podnog grijanja.",
     "active": true
   },
   {
@@ -896,7 +896,7 @@
     "unit": "komad",
     "laborPrice": "175.00",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Izvođenje navedene elektroinstalaterske usluge po komadu.",
     "active": true
   },
   {
@@ -906,7 +906,7 @@
     "unit": "sat",
     "laborPrice": "62.50",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Nakon prethodne suglasnosti obračunavaju se radovi izvan prihvaćenog troškovnika.",
     "active": true
   },
   {
@@ -916,7 +916,7 @@
     "unit": "sat",
     "laborPrice": "70.00",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Obračun usluge po započetom satu rada.",
     "active": true
   },
   {
@@ -926,7 +926,7 @@
     "unit": "komad",
     "laborPrice": "875.00",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Montaža, ožičenje i spajanje razvodnog ormara prema navedenom broju modula.",
     "active": true
   },
   {
@@ -936,7 +936,7 @@
     "unit": "komad",
     "laborPrice": "1125.00",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Montaža, ožičenje i spajanje razvodnog ormara prema navedenom broju modula.",
     "active": true
   },
   {
@@ -946,7 +946,7 @@
     "unit": "komad",
     "laborPrice": "1375.00",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Montaža, ožičenje i spajanje razvodnog ormara prema navedenom broju modula.",
     "active": true
   },
   {
@@ -956,7 +956,7 @@
     "unit": "komad",
     "laborPrice": "70.00",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Izvođenje navedene elektroinstalaterske usluge po komadu.",
     "active": true
   },
   {
@@ -966,7 +966,7 @@
     "unit": "komad",
     "laborPrice": "100.00",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Izvođenje navedene elektroinstalaterske usluge po komadu.",
     "active": true
   },
   {
@@ -976,7 +976,7 @@
     "unit": "komad",
     "laborPrice": "12.50",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Montaža i spajanje rasvjetnog elementa; materijal se obračunava prema ugovoru ako nije uključen.",
     "active": true
   },
   {
@@ -986,7 +986,7 @@
     "unit": "komad",
     "laborPrice": "70.00",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Štemanje, postavljanje i završno kabliranje prema navedenom presjeku i dužini.",
     "active": true
   },
   {
@@ -996,7 +996,7 @@
     "unit": "komad",
     "laborPrice": "65.00",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Montaža i spajanje rasvjetnog elementa; materijal se obračunava prema ugovoru ako nije uključen.",
     "active": true
   },
   {
@@ -1006,7 +1006,7 @@
     "unit": "metar",
     "laborPrice": "12.50",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Štemanje, postavljanje i završno kabliranje prema navedenom presjeku i dužini.",
     "active": true
   },
   {
@@ -1016,7 +1016,7 @@
     "unit": "metar",
     "laborPrice": "10.00",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Montaža i spajanje rasvjetnog elementa; materijal se obračunava prema ugovoru ako nije uključen.",
     "active": true
   },
   {
@@ -1026,7 +1026,7 @@
     "unit": "komad",
     "laborPrice": "62.50",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Štemanje, postavljanje i završno kabliranje prema navedenom presjeku i dužini.",
     "active": true
   },
   {
@@ -1036,7 +1036,7 @@
     "unit": "komad",
     "laborPrice": "50.00",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Izvođenje navedene elektroinstalaterske usluge po komadu.",
     "active": true
   },
   {
@@ -1046,7 +1046,7 @@
     "unit": "metar",
     "laborPrice": "12.50",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Štemanje, postavljanje i završno kabliranje prema navedenom presjeku i dužini.",
     "active": true
   },
   {
@@ -1056,7 +1056,7 @@
     "unit": "metar",
     "laborPrice": "10.00",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Obračun usluge po obračunskom metru.",
     "active": true
   },
   {
@@ -1066,7 +1066,7 @@
     "unit": "komad",
     "laborPrice": "25.00",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Montaža i spajanje utičnice uz standardni program.",
     "active": true
   },
   {
@@ -1076,7 +1076,7 @@
     "unit": "komad",
     "laborPrice": "30.00",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Montaža i spajanje utičnice uz standardni program.",
     "active": true
   },
   {
@@ -1086,7 +1086,7 @@
     "unit": "sat",
     "laborPrice": "62.50",
     "materialPrice": "0",
-    "note": "Cjenik Ko-Ba, trenutačna cijena.",
+    "note": "Obračun usluge po započetom satu rada.",
     "active": true
   },
   {
@@ -1096,7 +1096,7 @@
     "unit": "komad",
     "laborPrice": "0",
     "materialPrice": "0",
-    "note": "Besplatno.",
+    "note": "Besplatni izlazak radi pregleda instalacije i izrade ponude.",
     "active": true
   },
   {
@@ -1106,7 +1106,7 @@
     "unit": "metar",
     "laborPrice": "0",
     "materialPrice": "0",
-    "note": "Cijena prema opsegu.",
+    "note": "Iskop i zatvaranje kabelskog rova prema stvarnom opsegu radova.",
     "active": true
   },
   {
@@ -1116,7 +1116,7 @@
     "unit": "komplet",
     "laborPrice": "0",
     "materialPrice": "0",
-    "note": "Cijena prema opsegu.",
+    "note": "Demontaža postojećih instalacija prema stvarnom opsegu radova.",
     "active": true
   },
   {
@@ -1126,7 +1126,7 @@
     "unit": "komplet",
     "laborPrice": "0",
     "materialPrice": "0",
-    "note": "Cijena prema opsegu i usluzi.",
+    "note": "Rad uz primjerenu visinsku opremu i zaštitu.",
     "active": true
   },
   {
@@ -1136,7 +1136,7 @@
     "unit": "komplet",
     "laborPrice": "0",
     "materialPrice": "0",
-    "note": "Cijena prema opsegu.",
+    "note": "Sanacija oštećenog kabela prema opsegu oštećenja.",
     "active": true
   }
 ]
