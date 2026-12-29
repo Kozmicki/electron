@@ -31,6 +31,15 @@ test("numbering fills the lowest gap and keeps archived numbers reserved", async
   assert.equal((await createWithAvailableNumber("RAC", model, {})).number, `RAC-${year}-0004`);
 });
 
+test("offer numbering starts at 0001 after all offers are permanently deleted", async () => {
+  const year = new Date().getFullYear();
+  const model = fakeModel();
+  await createWithAvailableNumber("PON", model, {});
+  model.records.splice(0);
+  const offer = await createWithAvailableNumber("PON", model, {});
+  assert.equal(offer.number, `PON-${year}-0001`);
+});
+
 test("concurrent creation retries a number collision", async () => {
   const year = new Date().getFullYear();
   const model = fakeModel();

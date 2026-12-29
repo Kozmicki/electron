@@ -4,7 +4,7 @@ const BusinessSettings = require("../models/BusinessSettings");
 const Client = require("../models/Client");
 const Invoice = require("../models/Invoice");
 const { requireAuth, requireRole } = require("../middleware/auth");
-const { nextNumber } = require("../services/numberingService");
+const { createWithAvailableNumber } = require("../services/numberingService");
 const { calculateOffer } = require("../services/calculationService");
 const StockAllocation = require("../models/StockAllocation");
 const { stockTransaction, prepareMaterialItems, requestedMaterials, checkMaterialAvailability, syncAllocation, createAllocation, releaseIfUnused } = require("../services/stockAllocationService");
@@ -42,7 +42,6 @@ router.post("/", async (req, res, next) => {
     const taxRate = settings?.taxStatus === "u sustavu PDV-a"
       ? String(settings.vatRate?.toString ? settings.vatRate.toString() : settings.vatRate || 25)
       : "0";
-    const number = await nextNumber("PON", "Offer");
     const { number: ignoredNumber, status, archived, stockAllocation, snapshot: ignoredSnapshot, taxRate: ignoredTaxRate, ...input } = req.body;
     const saveOffer = async (session) => {
       const items = session ? await prepareMaterialItems(req.body.items, session) : req.body.items;
@@ -54,8 +53,15 @@ router.post("/", async (req, res, next) => {
         business: settings?.toObject(),
         items: totals.items.map((item) => ({ name: item.name, description: item.description, unit: item.unit, category: item.category, unitPrice: item.unitPrice })),
       };
-      const offer = new Offer({ ...input, number, status: "nacrt", archived: false, stockAllocation: null, ...totals, taxRate, snapshot });
-      await offer.save(session ? { session } : {});
+      const offer = await createWithAvailableNumber("PON", Offer, {
+        ...input,
+        status: "nacrt",
+        archived: false,
+        stockAllocation: null,
+        ...totals,
+        taxRate,
+        snapshot,
+      }, session);
       return offer;
     };
     const offer = req.body.items.some((item) => item.material || item.isMaterial)
@@ -152,7 +158,7 @@ router.post("/:id/copy", async (req, res, next) => {
     delete data._id;
     delete data.createdAt;
     delete data.updatedAt;
-    data.number = await nextNumber("PON", "Offer");
+    delete data.number;
     data.status = "nacrt";
     const saveCopy = async (session) => {
       if (session) {
@@ -163,8 +169,7 @@ router.post("/:id/copy", async (req, res, next) => {
       } else {
         data.stockAllocation = null;
       }
-      const copy = new Offer(data);
-      await copy.save(session ? { session } : {});
+      const copy = await createWithAvailableNumber("PON", Offer, data, session);
       return copy;
     };
     const copy = data.items.some((item) => item.material || item.isMaterial)
