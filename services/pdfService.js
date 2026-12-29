@@ -31,7 +31,7 @@ async function addDocumentHeader(doc, title, number, businessSnapshot, documentW
   const left = logo && fs.existsSync(logo) ? 115 : 50;
   doc.font("ErpSans-Bold").fontSize(20).text(normalizeBusinessName(settings?.name), left, 45);
   doc.font("ErpSans").fontSize(9).fillColor("#4b5563")
-    .text(settings?.ownerName || "", left, 70)
+    .text(settings?.ownerName ? `Vlasnik: ${settings.ownerName}` : "", left, 70)
     .text([settings?.address, settings?.postalCode, settings?.city].filter(Boolean).join(", "), left, 84)
     .text([settings?.phone, settings?.email].filter(Boolean).join(" | "), left, 98)
     .text(settings?.oib ? `OIB: ${settings.oib}` : "", left, 112)
@@ -124,7 +124,7 @@ async function createBusinessDocument(title, number, client, items, totals, extr
     .text(client?.oib ? `OIB: ${client.oib}` : "", 50, clientTop + 71)
     .text([client?.phone ? `Telefon: ${client.phone}` : "", client?.email ? `E-mail: ${client.email}` : ""].filter(Boolean).join(" | ") || "", 50, clientTop + 85)
     .text(client?.notes ? `Napomena: ${client.notes}` : "", 50, clientTop + 99);
-  const tableY = addTable(doc, items || [], extra.documentWarning ? 305 : 285);
+  const tableY = addTable(doc, items || [], extra.documentWarning ? 330 : 310);
   const offerDetailsBottom = addOfferDetails(doc, extra.offerDetails, tableY);
   const totalsY = offerDetailsBottom + 10;
   doc.moveTo(350, totalsY).lineTo(545, totalsY).strokeColor("#d1d5db").stroke();

@@ -28,6 +28,7 @@ test("business PDF header includes OIB and banking details", () => {
   const fs = require("node:fs");
   const source = fs.readFileSync(require.resolve("../services/pdfService.js"), "utf8");
   assert.match(source, /OIB: \$\{settings\.oib\}/);
+  assert.match(source, /Vlasnik: \$\{settings\.ownerName\}/);
   assert.match(source, /IBAN: \$\{settings\.iban\}/);
   assert.match(source, /Telefon: \$\{client\.phone\}/);
   assert.match(source, /E-mail: \$\{client\.email\}/);
