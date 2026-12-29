@@ -81,12 +81,12 @@ test("equipment prices and selected total follow filtering, edits and archiving"
   assert.match(table.innerHTML, /data-id="c"[^>]*disabled/);
   assert.doesNotMatch(table.innerHTML, /data-id="d"[^>]*disabled/);
   assert.match(table.innerHTML, /Cijena nije valjana/);
-  assert.match(fs.readFileSync(require.resolve("../public/pages/equipment.html"), "utf8"), /Ukupno nedostaje/);
-  assert.match(fs.readFileSync(require.resolve("../public/pages/equipment.html"), "utf8"), /Ukupno posjedujem/);
-  assert.match(fs.readFileSync(require.resolve("../public/pages/equipment.html"), "utf8"), /Obavezno nedostaje/);
-  assert.match(fs.readFileSync(require.resolve("../public/pages/equipment.html"), "utf8"), /Obavezno posjedujem/);
-  assert.match(fs.readFileSync(require.resolve("../public/pages/equipment.html"), "utf8"), /Neobavezno nedostaje/);
-  assert.match(fs.readFileSync(require.resolve("../public/pages/equipment.html"), "utf8"), /Neobavezno posjedujem/);
+  assert.match(fs.readFileSync(require.resolve("../public/pages/equipment.html"), "utf8"), /Ukupno alata nedostaje/);
+  assert.match(fs.readFileSync(require.resolve("../public/pages/equipment.html"), "utf8"), /Ukupno alata posjedujem/);
+  assert.match(fs.readFileSync(require.resolve("../public/pages/equipment.html"), "utf8"), /Potrebnog alata nedostaje/);
+  assert.match(fs.readFileSync(require.resolve("../public/pages/equipment.html"), "utf8"), /Potrebnog alata posjedujem/);
+  assert.match(fs.readFileSync(require.resolve("../public/pages/equipment.html"), "utf8"), /Neobveznog alata nedostaje/);
+  assert.match(fs.readFileSync(require.resolve("../public/pages/equipment.html"), "utf8"), /Neobveznog alata posjedujem/);
   assert.match(total.textContent, /0,00/);
   assert.equal(counts["#selected-count"].textContent, "0");
   assert.equal(counts["#unselected-count"].textContent, "4");
