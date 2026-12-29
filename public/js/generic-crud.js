@@ -120,8 +120,7 @@ window.initCrud = function initCrud(config) {
     const headerRow = tableBody.closest("table")?.querySelector("thead tr");
     if (!headerRow) return;
     const headers = [...headerRow.children];
-    const selectionIndex = config.rowNumber ? 1 : 0;
-    const offset = (config.rowNumber ? 1 : 0) + (config.selection ? 1 : 0);
+    const offset = config.rowNumber ? 1 : 0;
     if (config.selection) {
       const selectionHeader = headers[selectionIndex];
       if (selectionHeader) {
@@ -200,6 +199,7 @@ window.initCrud = function initCrud(config) {
       const label = typeof option === "string" ? option : option.label;
       return `<option value="${escapeHtml(value)}">${escapeHtml(label)}</option>`;
     }).join("");
+    if (field.type === "checkbox") return `<div class="${field.full ? "col-12" : "col-md-6"}"><div class="form-check mt-4"><input class="form-check-input" type="checkbox" name="${field.name}" id="field-${field.name}"><label class="form-check-label" for="field-${field.name}">${field.label}</label></div></div>`;
     if (field.type === "textarea") return `<div class="${field.full ? "col-12" : "col-md-6"}"><label class="form-label">${field.label}</label><textarea class="form-control" name="${field.name}" ${required}></textarea></div>`;
     if (field.type === "select") {
       const emptyOption = field.optionsFrom ? `<option value="">Odaberite...</option>` : "";
@@ -256,6 +256,7 @@ window.initCrud = function initCrud(config) {
       for (const item of responseItems) knownItems.set(String(item._id), item);
       const items = sortItems(config.filterItems ? config.filterItems(responseItems, { selected }) : responseItems);
       config.onLoaded?.(items);
+      config.summary?.update(responseItems);
       if (config.selection) {
         visibleItems = new Map(items.map((item) => [String(item._id), item]));
         for (const item of items) knownItems.set(String(item._id), item);
@@ -272,7 +273,6 @@ window.initCrud = function initCrud(config) {
       tableBody.innerHTML = items.map((item, index) => `
         <tr>
           ${config.rowNumber ? `<td>${index + 1}</td>` : ""}
-          ${config.selection ? `<td><input class="form-check-input crud-select" type="checkbox" data-id="${escapeHtml(item._id)}" aria-label="${escapeHtml(config.selection.checkLabel || "Odaberi")} ${escapeHtml(item.name)}" ${selected.has(String(item._id)) ? "checked" : ""} ${config.selection.value(item) === null ? "disabled" : ""}></td>` : ""}
           ${config.columns.map((column) => `<td>${escapeHtml(column.format
             ? column.format(item[column.name], item)
             : currencyFields.has(column.name)
@@ -335,6 +335,10 @@ window.initCrud = function initCrud(config) {
           if (field.type === "multiselect") {
             const selectedIds = new Set((item[field.name] || []).map((value) => String(value?._id || value)));
             for (const option of input.options) option.selected = selectedIds.has(option.value);
+            continue;
+          }
+          if (field.type === "checkbox") {
+            input.checked = item[field.name] === true;
             continue;
           }
           const value = valueFor(item, field);

@@ -18,12 +18,12 @@ initCrud({
   title: "Oprema",
   sortable: true,
   rowNumber: true,
-  filterItems: (items, { selected }) => {
+  filterItems: (items) => {
     const priority = equipmentPriorityFilter;
     const ownership = equipmentOwnershipFilter;
     return items.filter((item) => {
       if (priority && item.priority !== priority) return false;
-      const isOwned = selected.has(String(item._id));
+      const isOwned = item.owned === true;
       if (ownership === "owned" && !isOwned) return false;
       if (ownership === "missing" && isOwned) return false;
       return true;
@@ -31,6 +31,7 @@ initCrud({
   },
   fields: [
     { name: "name", label: "Naziv", required: true },
+    { name: "owned", label: "Posjedujem", type: "checkbox" },
     { name: "manufacturer", label: "Proizvođač" },
     { name: "model", label: "Model" },
     { name: "serialNumber", label: "Serijski broj" },
@@ -55,47 +56,44 @@ initCrud({
     { name: "condition" },
     { name: "location" },
   ],
-  selection: {
-    value: equipmentPrice,
-    checkLabel: "Posjedujem",
-    formatTotal: (total) => equipmentMoney.format(total),
-    updateSummary: ({ selected, items }) => {
-      const matches = (item, selectedItem, priority) => (
-        selected.has(String(item._id)) === selectedItem
-        && (!priority || item.priority === priority)
-      );
-      const countSelected = (priority) => items.filter((item) => {
-        const selectedItem = selected.has(String(item._id));
-        return selectedItem && (!priority || item.priority === priority);
-      }).length;
-      const countUnselected = (priority) => items.filter((item) => {
-        const unselectedItem = !selected.has(String(item._id));
-        return unselectedItem && (!priority || item.priority === priority);
-      }).length;
+  summary: {
+    update: (items) => {
+      const countOwned = (priority) => items.filter((item) => item.owned === true && (!priority || item.priority === priority)).length;
+      const countMissing = (priority) => items.filter((item) => item.owned !== true && (!priority || item.priority === priority)).length;
+      const sumOwned = (priority) => items.reduce((total, item) => {
+        if (item.owned !== true || (priority && item.priority !== priority)) return total;
+        const price = equipmentPrice(item);
+        return price === null ? total : total + price;
+      }, 0);
+      const sumMissing = (priority) => items.reduce((total, item) => {
+        if (item.owned === true || (priority && item.priority !== priority)) return total;
+        const price = equipmentPrice(item);
+        return price === null ? total : total + price;
+      }, 0);
       const sumMatches = (selectedItem, priority) => items.reduce((total, item) => {
-        if (!matches(item, selectedItem, priority)) return total;
+        if ((item.owned === true) !== selectedItem || (priority && item.priority !== priority)) return total;
         const price = equipmentPrice(item);
         return price === null ? total : total + price;
       }, 0);
       const totals = {
-        "#selected-count": countSelected(),
-        "#unselected-count": countUnselected(),
-        "#required-selected-count": countSelected("obavezno"),
-        "#required-unselected-count": countUnselected("obavezno"),
-        "#optional-selected-count": countSelected("neobavezno"),
-        "#optional-unselected-count": countUnselected("neobavezno"),
+        "#selected-count": countOwned(),
+        "#unselected-count": countMissing(),
+        "#required-selected-count": countOwned("obavezno"),
+        "#required-unselected-count": countMissing("obavezno"),
+        "#optional-selected-count": countOwned("neobavezno"),
+        "#optional-unselected-count": countMissing("neobavezno"),
       };
       for (const [selector, count] of Object.entries(totals)) {
         const element = document.querySelector(selector);
         if (element) element.textContent = String(count);
       }
       const moneyTotals = {
-        "#selected-price-total": sumMatches(true),
-        "#unselected-price-total": sumMatches(false),
-        "#required-selected-price-total": sumMatches(true, "obavezno"),
-        "#required-unselected-price-total": sumMatches(false, "obavezno"),
-        "#optional-selected-price-total": sumMatches(true, "neobavezno"),
-        "#optional-unselected-price-total": sumMatches(false, "neobavezno"),
+        "#selected-price-total": sumOwned(),
+        "#unselected-price-total": sumMissing(),
+        "#required-selected-price-total": sumOwned("obavezno"),
+        "#required-unselected-price-total": sumMissing("obavezno"),
+        "#optional-selected-price-total": sumOwned("neobavezno"),
+        "#optional-unselected-price-total": sumMissing("neobavezno"),
       };
       for (const [selector, total] of Object.entries(moneyTotals)) {
         const element = document.querySelector(selector);

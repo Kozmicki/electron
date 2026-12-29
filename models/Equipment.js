@@ -5,6 +5,7 @@ const equipmentSchema = new mongoose.Schema({
   manufacturer: { type: String, default: "" },
   model: { type: String, default: "" },
   serialNumber: { type: String, default: "" },
+  owned: { type: Boolean, default: false, index: true },
   priority: { type: String, enum: ["obavezno", "neobavezno"], default: "neobavezno", required: true },
   purchaseDate: Date,
   purchasePrice: { type: mongoose.Schema.Types.Decimal128, default: "0" },
