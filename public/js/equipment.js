@@ -10,15 +10,17 @@ function equipmentPrice(item) {
   return Number.isFinite(price) ? price : null;
 }
 
+let equipmentPriorityFilter = "";
+let equipmentOwnershipFilter = "";
+
 initCrud({
   resource: "equipment",
   title: "Oprema",
   sortable: true,
   rowNumber: true,
-  filterElements: ["#priority-filter", "#ownership-filter"],
   filterItems: (items, { selected }) => {
-    const priority = document.querySelector("#priority-filter")?.value || "";
-    const ownership = document.querySelector("#ownership-filter")?.value || "";
+    const priority = equipmentPriorityFilter;
+    const ownership = equipmentOwnershipFilter;
     return items.filter((item) => {
       if (priority && item.priority !== priority) return false;
       const isOwned = selected.has(String(item._id));
@@ -115,12 +117,7 @@ initCrud({
 
 document.querySelectorAll?.("[data-equipment-priority]").forEach((card) => {
   const applyFilter = () => {
-    const priorityFilter = document.querySelector("#priority-filter");
-    const ownershipFilter = document.querySelector("#ownership-filter");
-    if (!priorityFilter || !ownershipFilter) return;
-    priorityFilter.value = card.dataset.equipmentPriority || "";
-    ownershipFilter.value = card.dataset.equipmentOwnership || "";
-    ownershipFilter.dispatchEvent(new Event("change", { bubbles: true }));
+    window.setEquipmentFilters(card.dataset.equipmentPriority || "", card.dataset.equipmentOwnership || "");
   };
   card.addEventListener("click", applyFilter);
   card.addEventListener("keydown", (event) => {
@@ -134,12 +131,7 @@ document.querySelectorAll?.("[data-equipment-priority]").forEach((card) => {
 const grandTotal = document.querySelector(".equipment-grand-total");
 if (grandTotal) {
   const resetFilters = () => {
-    const priorityFilter = document.querySelector("#priority-filter");
-    const ownershipFilter = document.querySelector("#ownership-filter");
-    if (!priorityFilter || !ownershipFilter) return;
-    priorityFilter.value = "";
-    ownershipFilter.value = "";
-    ownershipFilter.dispatchEvent(new Event("change", { bubbles: true }));
+    window.setEquipmentFilters("", "");
   };
   grandTotal.addEventListener("click", resetFilters);
   grandTotal.addEventListener("keydown", (event) => {
@@ -149,3 +141,9 @@ if (grandTotal) {
     }
   });
 }
+
+window.setEquipmentFilters = (priority, ownership) => {
+  equipmentPriorityFilter = priority || "";
+  equipmentOwnershipFilter = ownership || "";
+  window.reloadCrudList?.();
+};

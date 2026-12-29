@@ -419,5 +419,6 @@ window.initCrud = function initCrud(config) {
   });
   if (window.currentUser && !canWrite()) document.querySelector("#new-button")?.setAttribute("hidden", "");
   setupSortableHeaders();
+  window.reloadCrudList = load;
   load();
 };

@@ -13,14 +13,6 @@ test("equipment prices and selected total follow filtering, edits and archiving"
     value: "",
     addEventListener(type, handler) { listeners[`search:${type}`] = handler; },
   };
-  const priorityFilter = {
-    value: "",
-    addEventListener(type, handler) { listeners[`priority:${type}`] = handler; },
-  };
-  const ownershipFilter = {
-    value: "",
-    addEventListener(type, handler) { listeners[`ownership:${type}`] = handler; },
-  };
   const counts = {
     "#selected-count": { textContent: "" },
     "#unselected-count": { textContent: "" },
@@ -44,8 +36,6 @@ test("equipment prices and selected total follow filtering, edits and archiving"
     "#table-body": table,
     "#crud-form": form,
     "#search": search,
-    "#priority-filter": priorityFilter,
-    "#ownership-filter": ownershipFilter,
     "#crud-fields": { innerHTML: "" },
     "#grand-total-count": grandTotalCount,
     "#grand-total-price": grandTotalPrice,
@@ -96,8 +86,6 @@ test("equipment prices and selected total follow filtering, edits and archiving"
   assert.match(fs.readFileSync(require.resolve("../public/pages/equipment.html"), "utf8"), /<thead><tr><th><\/th><th>Posjedujem<\/th>/);
   assert.match(table.innerHTML, /<td>1<\/td>[\s\S]*<td>2<\/td>/);
   assert.doesNotMatch(fs.readFileSync(require.resolve("../public/js/equipment.js"), "utf8"), /name:\s*"rowNumber"/);
-  assert.match(fs.readFileSync(require.resolve("../public/pages/equipment.html"), "utf8"), /priority-filter/);
-  assert.match(fs.readFileSync(require.resolve("../public/pages/equipment.html"), "utf8"), /ownership-filter/);
   assert.match(fs.readFileSync(require.resolve("../public/pages/equipment.html"), "utf8"), /Ukupno alata nedostaje/);
   assert.match(fs.readFileSync(require.resolve("../public/pages/equipment.html"), "utf8"), /Ukupno alata posjedujem/);
   assert.match(fs.readFileSync(require.resolve("../public/pages/equipment.html"), "utf8"), /Potrebnog alata nedostaje/);
@@ -120,16 +108,12 @@ test("equipment prices and selected total follow filtering, edits and archiving"
   assert.equal(grandTotalCount.textContent, "4 stavki");
   assert.match(grandTotalPrice.textContent, /12,75/);
 
-  priorityFilter.value = "obavezno";
-  ownershipFilter.value = "missing";
-  listeners["priority:change"]();
+  context.setEquipmentFilters("obavezno", "missing");
   await new Promise(setImmediate);
   assert.match(table.innerHTML, /Neispravno/);
   assert.match(table.innerHTML, /Bušilica/);
   assert.doesNotMatch(table.innerHTML, /Kliješta/);
-  priorityFilter.value = "";
-  ownershipFilter.value = "";
-  listeners["ownership:change"]();
+  context.setEquipmentFilters("", "");
   await new Promise(setImmediate);
 
   const select = (id, checked) => listeners["table:change"]({
