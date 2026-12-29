@@ -84,6 +84,7 @@ function addOfferDetails(doc, offerDetails, y) {
     ["Rok izvođenja", offerDetails.executionPeriod],
     ["Uvjeti plaćanja", offerDetails.paymentTerms],
     ["Plaćanje", offerDetails.paymentReference],
+    ["", offerDetails.paymentMethod],
     ["Napomene", offerDetails.notes],
     ["", offerDetails.standardText],
   ].filter(([, value]) => String(value || "").trim());

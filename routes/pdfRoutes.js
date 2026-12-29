@@ -39,6 +39,9 @@ router.get("/invoices/:id", async (req, res, next) => {
       standardTextType: "invoiceText",
       offerDetails: {
         notes: item.notes,
+        paymentMethod: item.paymentMethod
+          ? `Način plaćanja: ${item.paymentMethod}.`
+          : "",
         paymentReference: item.offer?.number || item.snapshot?.offerNumber
           ? `Plaćanje po ponudi ${item.offer?.number || item.snapshot.offerNumber}.`
           : "",
