@@ -194,25 +194,35 @@ body {
   display: grid;
   gap: .18rem;
   padding: .75rem 1rem;
-  border: 1px solid #dbe5f1;
+  border: 1px solid #d1dbe8;
   border-radius: .75rem;
   background: #fff;
-  box-shadow: 0 .25rem .8rem rgb(15 23 42 / 5%);
+  box-shadow: 0 .35rem 1rem rgb(15 23 42 / 10%);
 }
 .equipment-summary-card span {
-  color: #64748b;
-  font-size: .78rem;
+  color: #475569;
+  font-size: .82rem;
+  font-weight: 650;
 }
 .equipment-summary-card strong {
   color: #1e293b;
+  font-size: 1rem;
   overflow-wrap: anywhere;
 }
 .equipment-summary-missing,
 .equipment-summary-required-missing,
-.equipment-summary-optional-missing { border-left: 4px solid #ef4444; }
+.equipment-summary-optional-missing {
+  border: 1px solid #fecaca;
+  border-left: 5px solid #dc2626;
+  background: #fff1f2;
+}
 .equipment-summary-owned,
 .equipment-summary-required-owned,
-.equipment-summary-optional-owned { border-left: 4px solid #22c55e; }
+.equipment-summary-optional-owned {
+  border: 1px solid #bbf7d0;
+  border-left: 5px solid #16a34a;
+  background: #f0fdf4;
+}
 @media (max-width: 991.98px) {
   .equipment-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -623,6 +633,26 @@ body {
 [data-bs-theme="dark"] .invoice-overview-card strong,
 [data-bs-theme="dark"] .service-search-result-name,
 [data-bs-theme="dark"] .compliance-note strong { color: #e8eff9; }
+[data-bs-theme="dark"] .equipment-summary-card {
+  border-color: rgb(170 199 240 / 22%);
+  box-shadow: 0 .35rem 1rem rgb(0 0 0 / 22%);
+}
+[data-bs-theme="dark"] .equipment-summary-card span { color: #cbd8ea; }
+[data-bs-theme="dark"] .equipment-summary-card strong { color: #f4f8ff; }
+[data-bs-theme="dark"] .equipment-summary-missing,
+[data-bs-theme="dark"] .equipment-summary-required-missing,
+[data-bs-theme="dark"] .equipment-summary-optional-missing {
+  border-color: rgb(251 113 133 / 52%);
+  border-left: 5px solid #fb7185;
+  background: rgb(127 29 29 / 48%);
+}
+[data-bs-theme="dark"] .equipment-summary-owned,
+[data-bs-theme="dark"] .equipment-summary-required-owned,
+[data-bs-theme="dark"] .equipment-summary-optional-owned {
+  border-color: rgb(74 222 128 / 48%);
+  border-left: 5px solid #4ade80;
+  background: rgb(20 83 45 / 48%);
+}
 [data-bs-theme="dark"] .page-summary,
 [data-bs-theme="dark"] .dashboard-eyebrow,
 [data-bs-theme="dark"] .metric-heading,
