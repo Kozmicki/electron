@@ -91,6 +91,8 @@ test("equipment prices and selected total follow filtering, edits and archiving"
   assert.match(fs.readFileSync(require.resolve("../public/pages/equipment.html"), "utf8"), /Neobveznog alata nedostaje/);
   assert.match(fs.readFileSync(require.resolve("../public/pages/equipment.html"), "utf8"), /Neobveznog alata posjedujem/);
   const equipmentHtml = fs.readFileSync(require.resolve("../public/pages/equipment.html"), "utf8");
+  assert.ok(equipmentHtml.indexOf("Ukupno alata posjedujem") < equipmentHtml.indexOf("Neophodnog alata posjedujem"));
+  assert.ok(equipmentHtml.indexOf("Neophodnog alata posjedujem") < equipmentHtml.indexOf("Neobveznog alata posjedujem"));
   assert.ok(equipmentHtml.indexOf("Neobveznog alata posjedujem") < equipmentHtml.indexOf("Ukupno alata nedostaje"));
   assert.match(fs.readFileSync(require.resolve("../public/pages/equipment.html"), "utf8"), /role="button" tabindex="0" aria-label="Prikaži sve alate"/);
   assert.doesNotMatch(fs.readFileSync(require.resolve("../public/pages/equipment.html"), "utf8"), /id="search"[^>]*max-width:360px/);
@@ -104,6 +106,9 @@ test("equipment prices and selected total follow filtering, edits and archiving"
   assert.match(fs.readFileSync(require.resolve("../public/css/style.css"), "utf8"), /\.equipment-summary-missing/);
   assert.match(fs.readFileSync(require.resolve("../public/css/style.css"), "utf8"), /\.equipment-summary-required-missing/);
   assert.match(fs.readFileSync(require.resolve("../public/css/style.css"), "utf8"), /\.equipment-summary-optional-missing/);
+  const equipmentCss = fs.readFileSync(require.resolve("../public/css/style.css"), "utf8");
+  assert.match(equipmentCss, /#edf7ef/);
+  assert.match(equipmentCss, /#f8eded/);
   assert.match(fs.readFileSync(require.resolve("../public/js/equipment.js"), "utf8"), /classList\.toggle\("is-active"/);
   assert.equal(counts["#selected-count"].textContent, "3");
   assert.equal(counts["#unselected-count"].textContent, "1");

@@ -238,34 +238,44 @@ body {
   overflow-wrap: anywhere;
 }
 .equipment-summary-owned {
-  border: 1px solid #86efac;
-  border-left: 5px solid #22c55e;
-  background: #dcfce7;
+  border: 1px solid #a8d8b6;
+  border-left: 5px solid #73b98a;
+  background: #edf7ef;
 }
 .equipment-summary-required-owned {
-  border: 1px solid #6ee7b7;
-  border-left: 5px solid #10b981;
-  background: #d1fae5;
+  border: 1px solid #98cda8;
+  border-left: 5px solid #63aa7a;
+  background: #e4f2e7;
 }
 .equipment-summary-optional-owned {
-  border: 1px solid #a7f3d0;
-  border-left: 5px solid #059669;
-  background: #ecfdf5;
+  border: 1px solid #c1dec7;
+  border-left: 5px solid #87b994;
+  background: #f2f8f3;
 }
 .equipment-summary-missing {
-  border: 1px solid #fca5a5;
-  border-left: 5px solid #ef4444;
-  background: #fee2e2;
+  border: 1px solid #dfaaa8;
+  border-left: 5px solid #c77d79;
+  background: #f8eded;
 }
 .equipment-summary-required-missing {
-  border: 1px solid #f87171;
-  border-left: 5px solid #dc2626;
-  background: #fecaca;
+  border: 1px solid #d39a98;
+  border-left: 5px solid #b96d69;
+  background: #f3e4e3;
 }
 .equipment-summary-optional-missing {
-  border: 1px solid #fb7185;
-  border-left: 5px solid #e11d48;
-  background: #ffe4e6;
+  border: 1px solid #dfb7b5;
+  border-left: 5px solid #ca8d89;
+  background: #faf2f1;
+}
+.equipment-summary-required-owned span,
+.equipment-summary-required-owned strong,
+.equipment-summary-optional-owned span,
+.equipment-summary-optional-owned strong,
+.equipment-summary-required-missing span,
+.equipment-summary-required-missing strong,
+.equipment-summary-optional-missing span,
+.equipment-summary-optional-missing strong {
+  color: #fff;
 }
 @media (max-width: 991.98px) {
   .equipment-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -697,34 +707,34 @@ body {
 [data-bs-theme="dark"] .equipment-grand-total span { color: #cbd8ea; }
 [data-bs-theme="dark"] .equipment-grand-total strong { color: #f4f8ff; }
 [data-bs-theme="dark"] .equipment-summary-owned {
-  border-color: rgb(74 222 128 / 55%);
-  border-left: 5px solid #4ade80;
-  background: rgb(20 83 45 / 48%);
+  border-color: rgb(115 185 138 / 55%);
+  border-left: 5px solid #73b98a;
+  background: rgb(34 94 52 / 42%);
 }
 [data-bs-theme="dark"] .equipment-summary-required-owned {
-  border-color: rgb(110 231 183 / 55%);
-  border-left: 5px solid #34d399;
-  background: rgb(6 78 59 / 48%);
+  border-color: rgb(99 170 122 / 55%);
+  border-left: 5px solid #63aa7a;
+  background: rgb(30 82 46 / 42%);
 }
 [data-bs-theme="dark"] .equipment-summary-optional-owned {
-  border-color: rgb(167 243 208 / 55%);
-  border-left: 5px solid #6ee7b7;
-  background: rgb(6 95 70 / 48%);
+  border-color: rgb(135 185 148 / 55%);
+  border-left: 5px solid #87b994;
+  background: rgb(38 88 51 / 42%);
 }
 [data-bs-theme="dark"] .equipment-summary-missing {
-  border-color: rgb(252 165 165 / 55%);
-  border-left: 5px solid #f87171;
-  background: rgb(127 29 29 / 48%);
+  border-color: rgb(199 125 121 / 55%);
+  border-left: 5px solid #c77d79;
+  background: rgb(107 54 52 / 42%);
 }
 [data-bs-theme="dark"] .equipment-summary-required-missing {
-  border-color: rgb(248 113 113 / 55%);
-  border-left: 5px solid #ef4444;
-  background: rgb(153 27 27 / 48%);
+  border-color: rgb(185 109 105 / 55%);
+  border-left: 5px solid #b96d69;
+  background: rgb(98 48 46 / 42%);
 }
 [data-bs-theme="dark"] .equipment-summary-optional-missing {
-  border-color: rgb(253 164 175 / 55%);
-  border-left: 5px solid #fb7185;
-  background: rgb(136 19 55 / 48%);
+  border-color: rgb(202 141 137 / 55%);
+  border-left: 5px solid #ca8d89;
+  background: rgb(112 59 56 / 42%);
 }
 [data-bs-theme="dark"] .page-summary,
 [data-bs-theme="dark"] .dashboard-eyebrow,
