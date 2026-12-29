@@ -219,7 +219,7 @@ router.get("/pdf", async (req, res, next) => {
     pdf.font("ErpSans").fontSize(11)
       .text(`Prihodi: ${report.revenue.toFixed(2)} EUR`)
       .text(`Troškovi (uključuju materijal i procijenjene obveze): ${report.costs.toFixed(2)} EUR`)
-      .text(`Razlika: ${report.profit.toFixed(2)} EUR`)
+      .text(`Netto razlika: ${report.profit.toFixed(2)} EUR`)
       .text(`Interno evidentirani neplaćeni nacrti: ${report.collections.outstanding.toFixed(2)} EUR`)
       .text(`Utrošeni materijal: ${report.spentMaterial.toFixed(2)} EUR`);
     pdf.text(`Procijenjene obveze: ${report.estimatedLiability.toFixed(2)} EUR`);

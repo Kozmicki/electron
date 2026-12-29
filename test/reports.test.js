@@ -10,6 +10,13 @@ test("material report nets legacy work order returns against issued quantities",
   assert.match(route, /const returned = \["StockAllocationReturn", "WorkOrderReturn", "WorkOrderLegacyReturn"\]/);
 });
 
+test("reports use the Netto razlika label", () => {
+  const reportsSource = fs.readFileSync(require.resolve("../public/js/reports.js"), "utf8");
+  const reportRouteSource = fs.readFileSync(require.resolve("../routes/reportRoutes.js"), "utf8");
+  assert.match(reportsSource, /Netto razlika/);
+  assert.match(reportRouteSource, /Netto razlika/);
+});
+
 test("reports display filtered expenses safely below material usage", async () => {
   const nodes = {};
   for (const id of ["from", "to", "report-cards", "client-revenue", "service-usage", "material-usage", "report-expenses", "report-deadlines", "load-report", "invoice-export", "expense-export", "material-export", "pdf-export"]) {
