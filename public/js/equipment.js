@@ -45,6 +45,10 @@ initCrud({
     totalSelector: "#selected-total",
     formatTotal: (total) => equipmentMoney.format(total),
     updateSummary: ({ selected, items }) => {
+      const matches = (item, selectedItem, priority) => (
+        selected.has(String(item._id)) === selectedItem
+        && (!priority || item.priority === priority)
+      );
       const countSelected = (priority) => items.filter((item) => {
         const selectedItem = selected.has(String(item._id));
         return selectedItem && (!priority || item.priority === priority);
@@ -53,6 +57,11 @@ initCrud({
         const unselectedItem = !selected.has(String(item._id));
         return unselectedItem && (!priority || item.priority === priority);
       }).length;
+      const sumMatches = (selectedItem, priority) => items.reduce((total, item) => {
+        if (!matches(item, selectedItem, priority)) return total;
+        const price = equipmentPrice(item);
+        return price === null ? total : total + price;
+      }, 0);
       const totals = {
         "#selected-count": countSelected(),
         "#unselected-count": countUnselected(),
@@ -64,6 +73,18 @@ initCrud({
       for (const [selector, count] of Object.entries(totals)) {
         const element = document.querySelector(selector);
         if (element) element.textContent = String(count);
+      }
+      const moneyTotals = {
+        "#selected-price-total": sumMatches(true),
+        "#unselected-price-total": sumMatches(false),
+        "#required-selected-price-total": sumMatches(true, "obavezno"),
+        "#required-unselected-price-total": sumMatches(false, "obavezno"),
+        "#optional-selected-price-total": sumMatches(true, "neobavezno"),
+        "#optional-unselected-price-total": sumMatches(false, "neobavezno"),
+      };
+      for (const [selector, total] of Object.entries(moneyTotals)) {
+        const element = document.querySelector(selector);
+        if (element) element.textContent = equipmentMoney.format(total);
       }
     },
   },

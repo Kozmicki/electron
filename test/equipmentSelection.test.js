@@ -22,6 +22,14 @@ test("equipment prices and selected total follow filtering, edits and archiving"
     "#optional-selected-count": { textContent: "" },
     "#optional-unselected-count": { textContent: "" },
   };
+  const prices = {
+    "#selected-price-total": { textContent: "" },
+    "#unselected-price-total": { textContent: "" },
+    "#required-selected-price-total": { textContent: "" },
+    "#required-unselected-price-total": { textContent: "" },
+    "#optional-selected-price-total": { textContent: "" },
+    "#optional-unselected-price-total": { textContent: "" },
+  };
   const form = { addEventListener() {} };
   const nodes = {
     "#table-body": table,
@@ -30,6 +38,7 @@ test("equipment prices and selected total follow filtering, edits and archiving"
     "#crud-fields": { innerHTML: "" },
     "#selected-total": total,
     ...counts,
+    ...prices,
   };
   let items = [
     { _id: "a", name: "Bušilica", priority: "obavezno", purchasePrice: { $numberDecimal: "10.25" } },
@@ -79,6 +88,10 @@ test("equipment prices and selected total follow filtering, edits and archiving"
   assert.equal(counts["#required-unselected-count"].textContent, "2");
   assert.equal(counts["#optional-selected-count"].textContent, "0");
   assert.equal(counts["#optional-unselected-count"].textContent, "2");
+  assert.match(prices["#selected-price-total"].textContent, /0,00/);
+  assert.match(prices["#unselected-price-total"].textContent, /12,75/);
+  assert.match(prices["#required-unselected-price-total"].textContent, /10,25/);
+  assert.match(prices["#optional-unselected-price-total"].textContent, /2,50/);
 
   const select = (id, checked) => listeners["table:change"]({
     target: { closest: () => ({ dataset: { id }, checked }) },
@@ -93,6 +106,10 @@ test("equipment prices and selected total follow filtering, edits and archiving"
   assert.equal(counts["#required-unselected-count"].textContent, "1");
   assert.equal(counts["#optional-selected-count"].textContent, "2");
   assert.equal(counts["#optional-unselected-count"].textContent, "0");
+  assert.match(prices["#selected-price-total"].textContent, /12,75/);
+  assert.match(prices["#unselected-price-total"].textContent, /0,00/);
+  assert.match(prices["#required-selected-price-total"].textContent, /10,25/);
+  assert.match(prices["#optional-selected-price-total"].textContent, /2,50/);
   assert.deepEqual(JSON.parse(storage.get("crud-selection:equipment")), ["a", "b", "d"]);
 
   search.value = "Bušilica";
