@@ -317,6 +317,23 @@ body {
   .equipment-summary { grid-template-columns: 1fr; }
 }
 .line-item-row > .col-md-3 { position: relative; }
+.line-item-row {
+  position: relative;
+  padding-right: 3rem;
+}
+.line-item-remove {
+  position: absolute;
+  right: .25rem;
+  bottom: .5rem;
+  width: 2.25rem;
+  z-index: 2;
+}
+.line-item-remove .btn {
+  height: 2.375rem;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+}
 .service-search-results {
   position: absolute;
   z-index: 1080;

@@ -96,6 +96,13 @@ test("offer search retrieves all catalogue matches, including those outside the 
   assert.equal(list.children.length, 2);
 });
 
+test("line item removal controls stay as absolute row controls", () => {
+  const lineItemsSource = fs.readFileSync(require.resolve("../public/js/line-items.js"), "utf8");
+  const styleSource = fs.readFileSync(require.resolve("../public/css/style.css"), "utf8");
+  assert.match(lineItemsSource, /removeColumn\.className = "line-item-remove"/);
+  assert.match(styleSource, /\.line-item-remove\s*\{[^}]*position:\s*absolute/s);
+});
+
 test("material search can be repeated and enforces the shared stock maximum", async () => {
   const container = createElement("div");
   const list = createElement("div");

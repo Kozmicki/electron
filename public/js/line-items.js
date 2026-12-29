@@ -285,7 +285,7 @@ window.initLineItems = function initLineItems(containerId, { catalogueSearch = f
     });
 
     const removeColumn = document.createElement("div");
-    removeColumn.className = "col-md-1";
+    removeColumn.className = "line-item-remove";
     const removeButton = document.createElement("button");
     removeButton.type = "button";
     removeButton.className = "btn btn-outline-danger w-100";
@@ -445,7 +445,7 @@ window.initLineItems = function initLineItems(containerId, { catalogueSearch = f
     });
     row.querySelector('[name="quantity"]').addEventListener("input", updateMaterialMaximums);
     const removeColumn = document.createElement("div");
-    removeColumn.className = "col-md-1";
+    removeColumn.className = "line-item-remove";
     const remove = document.createElement("button");
     remove.type = "button";
     remove.className = "btn btn-outline-danger w-100";
