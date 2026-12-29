@@ -36,7 +36,7 @@ router.get("/", async (req, res, next) => {
         ...(matchingClients.length ? [{ client: { $in: matchingClients.map((client) => client._id) } }] : []),
       ];
     }
-    const items = await Invoice.find(query).populate("client", "name").sort({ issueDate: -1 }).limit(500);
+    const items = await Invoice.find(query).populate("client", "name").sort({ createdAt: -1 }).limit(500);
     res.json({ success: true, items });
   } catch (error) { next(error); }
 });
@@ -119,6 +119,7 @@ router.post("/", async (req, res, next) => {
         taxStatus: settings?.taxStatus || "nije u sustavu PDV-a",
         client: client.toObject(),
         business: settings?.toObject(),
+        offerNumber: offer?.number || "",
         items: totals.items.map((entry) => ({ name: entry.name, description: entry.description, unit: entry.unit, category: entry.category, unitPrice: entry.unitPrice })),
       },
       }, session);
