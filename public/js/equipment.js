@@ -10,6 +10,15 @@ function equipmentPrice(item) {
   return Number.isFinite(price) ? price : null;
 }
 
+function equipmentHasActiveWarranty(item) {
+  if (!item.warrantyUntil) return false;
+  const warrantyEnd = new Date(item.warrantyUntil);
+  if (Number.isNaN(warrantyEnd.getTime())) return false;
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  return warrantyEnd >= today;
+}
+
 let equipmentPriorityFilter = "";
 let equipmentOwnershipFilter = "";
 
@@ -18,6 +27,7 @@ initCrud({
   title: "Oprema",
   sortable: true,
   rowNumber: true,
+  rowClass: (item) => equipmentHasActiveWarranty(item) ? "equipment-warranty-active" : "",
   filterItems: (items) => {
     const priority = equipmentPriorityFilter;
     const ownership = equipmentOwnershipFilter;
@@ -53,7 +63,6 @@ initCrud({
       return price === null ? "Cijena nije valjana" : equipmentMoney.format(price);
     } },
     { name: "purchaseDate", format: (value) => value ? new Date(value).toLocaleDateString("hr-HR") : "-" },
-    { name: "warrantyUntil", format: (value) => value ? new Date(value).toLocaleDateString("hr-HR") : "-" },
   ],
   summary: {
     update: (items) => {

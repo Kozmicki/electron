@@ -43,7 +43,7 @@ test("equipment prices and selected total follow filtering, edits and archiving"
     ...prices,
   };
   let items = [
-    { _id: "a", name: "Bušilica", owned: true, priority: "obavezno", purchasePrice: { $numberDecimal: "10.25" } },
+    { _id: "a", name: "Bušilica", owned: true, priority: "obavezno", warrantyUntil: "2099-12-31", purchasePrice: { $numberDecimal: "10.25" } },
     { _id: "b", name: "Kliješta", owned: true, priority: "neobavezno", purchasePrice: { $numberDecimal: "2.50" } },
     { _id: "c", name: "Neispravno", owned: false, priority: "obavezno", purchasePrice: { $numberDecimal: "NaN" } },
     { _id: "d", name: "Besplatno", owned: true, priority: "neobavezno", purchasePrice: { $numberDecimal: "0" } },
@@ -77,6 +77,7 @@ test("equipment prices and selected total follow filtering, edits and archiving"
   await new Promise(setImmediate);
 
   assert.match(table.innerHTML, /10,25/);
+  assert.match(table.innerHTML, /equipment-warranty-active/);
   assert.match(table.innerHTML, /2,50/);
   assert.match(table.innerHTML, /Cijena nije valjana/);
   assert.doesNotMatch(fs.readFileSync(require.resolve("../public/pages/equipment.html"), "utf8"), /<th>Posjedujem<\/th>/);
@@ -95,8 +96,8 @@ test("equipment prices and selected total follow filtering, edits and archiving"
   assert.match(fs.readFileSync(require.resolve("../public/pages/equipment.html"), "utf8"), /role="button" tabindex="0" aria-label="Prikaži sve alate"/);
   assert.doesNotMatch(fs.readFileSync(require.resolve("../public/pages/equipment.html"), "utf8"), /id="search"[^>]*max-width:360px/);
   assert.match(fs.readFileSync(require.resolve("../public/pages/equipment.html"), "utf8"), /class="d-flex gap-2 mb-3"/);
-  assert.match(fs.readFileSync(require.resolve("../public/pages/equipment.html"), "utf8"), /<th>Datum kupnje<\/th><th>Jamstvo do<\/th>/);
-  assert.doesNotMatch(fs.readFileSync(require.resolve("../public/pages/equipment.html"), "utf8"), /<th>Prioritet<\/th>|<th>Stanje<\/th>|<th>Lokacija<\/th>/);
+  assert.match(fs.readFileSync(require.resolve("../public/pages/equipment.html"), "utf8"), /<th>Datum kupnje<\/th><th>Akcije<\/th>/);
+  assert.doesNotMatch(fs.readFileSync(require.resolve("../public/pages/equipment.html"), "utf8"), /<th>Prioritet<\/th>|<th>Stanje<\/th>|<th>Lokacija<\/th>|<th>Jamstvo do<\/th>/);
   assert.match(fs.readFileSync(require.resolve("../public/css/style.css"), "utf8"), /\[data-page="equipment"\] \.crud-table th:nth-child\(7\)/);
   assert.match(fs.readFileSync(require.resolve("../public/pages/equipment.html"), "utf8"), /data-equipment-priority="obavezno" data-equipment-ownership="missing"/);
   assert.match(fs.readFileSync(require.resolve("../public/pages/equipment.html"), "utf8"), /data-equipment-priority="neobavezno" data-equipment-ownership="missing"/);

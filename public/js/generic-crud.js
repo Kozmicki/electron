@@ -271,7 +271,7 @@ window.initCrud = function initCrud(config) {
         updateSelectionTotal();
       }
       tableBody.innerHTML = items.map((item, index) => `
-        <tr>
+        <tr${config.rowClass ? ` class="${escapeHtml(config.rowClass(item) || "")}"` : ""}>
           ${config.rowNumber ? `<td>${index + 1}</td>` : ""}
           ${config.columns.map((column) => `<td>${escapeHtml(column.format
             ? column.format(item[column.name], item)

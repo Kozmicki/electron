@@ -137,10 +137,11 @@ body {
 .metric-more { display: block; margin-top: .75rem; color: #2563eb; font-size: .8rem; font-weight: 600; }
 .crud-table th { white-space: nowrap; background: #f8fafc; }
 [data-page="equipment"] .crud-table th:nth-child(7),
-[data-page="equipment"] .crud-table th:nth-child(8),
-[data-page="equipment"] .crud-table td:nth-child(7),
-[data-page="equipment"] .crud-table td:nth-child(8) {
+[data-page="equipment"] .crud-table td:nth-child(7) {
   white-space: nowrap;
+}
+[data-page="equipment"] .equipment-warranty-active td {
+  font-weight: 700;
 }
 .crud-table td { vertical-align: middle; }
 .compact-action {
