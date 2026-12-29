@@ -754,11 +754,15 @@ body {
 [data-bs-theme="dark"] .equipment-summary-required-owned strong,
 [data-bs-theme="dark"] .equipment-summary-optional-owned span,
 [data-bs-theme="dark"] .equipment-summary-optional-owned strong,
+[data-bs-theme="dark"] .equipment-summary-owned span,
+[data-bs-theme="dark"] .equipment-summary-owned strong,
+[data-bs-theme="dark"] .equipment-summary-missing span,
+[data-bs-theme="dark"] .equipment-summary-missing strong,
 [data-bs-theme="dark"] .equipment-summary-required-missing span,
 [data-bs-theme="dark"] .equipment-summary-required-missing strong,
 [data-bs-theme="dark"] .equipment-summary-optional-missing span,
 [data-bs-theme="dark"] .equipment-summary-optional-missing strong {
-  color: #1e293b;
+  color: #fff;
 }
 [data-bs-theme="dark"] .page-summary,
 [data-bs-theme="dark"] .dashboard-eyebrow,
