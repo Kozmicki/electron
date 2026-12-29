@@ -13,7 +13,6 @@ test("equipment prices and selected total follow filtering, edits and archiving"
     value: "",
     addEventListener(type, handler) { listeners[`search:${type}`] = handler; },
   };
-  const total = { textContent: "" };
   const counts = {
     "#selected-count": { textContent: "" },
     "#unselected-count": { textContent: "" },
@@ -36,7 +35,6 @@ test("equipment prices and selected total follow filtering, edits and archiving"
     "#crud-form": form,
     "#search": search,
     "#crud-fields": { innerHTML: "" },
-    "#selected-total": total,
     ...counts,
     ...prices,
   };
@@ -87,7 +85,6 @@ test("equipment prices and selected total follow filtering, edits and archiving"
   assert.match(fs.readFileSync(require.resolve("../public/pages/equipment.html"), "utf8"), /Potrebnog alata posjedujem/);
   assert.match(fs.readFileSync(require.resolve("../public/pages/equipment.html"), "utf8"), /Neobveznog alata nedostaje/);
   assert.match(fs.readFileSync(require.resolve("../public/pages/equipment.html"), "utf8"), /Neobveznog alata posjedujem/);
-  assert.match(total.textContent, /12,75/);
   assert.equal(counts["#selected-count"].textContent, "0");
   assert.equal(counts["#unselected-count"].textContent, "4");
   assert.equal(counts["#required-selected-count"].textContent, "0");
@@ -105,7 +102,6 @@ test("equipment prices and selected total follow filtering, edits and archiving"
   select("a", true);
   select("b", true);
   select("d", true);
-  assert.match(total.textContent, /0,00/);
   assert.equal(counts["#selected-count"].textContent, "3");
   assert.equal(counts["#unselected-count"].textContent, "1");
   assert.equal(counts["#required-selected-count"].textContent, "1");
@@ -121,16 +117,13 @@ test("equipment prices and selected total follow filtering, edits and archiving"
   search.value = "Bušilica";
   listeners["search:input"]();
   await new Promise(setImmediate);
-  assert.match(total.textContent, /0,00/);
   assert.match(table.innerHTML, /data-id="a"[^>]*checked/);
   assert.doesNotMatch(table.innerHTML, /Kliješta/);
 
   items[0].purchasePrice = { $numberDecimal: "20.10" };
   listeners["search:input"]();
   await new Promise(setImmediate);
-  assert.match(total.textContent, /0,00/);
   select("a", false);
-  assert.match(total.textContent, /20,10/);
 
   search.value = "";
   listeners["search:input"]();
@@ -139,6 +132,5 @@ test("equipment prices and selected total follow filtering, edits and archiving"
     target: { closest: (selector) => selector === ".archive" ? { dataset: { id: "b" } } : null },
   });
   await new Promise(setImmediate);
-  assert.match(total.textContent, /20,10/);
   assert.doesNotMatch(table.innerHTML, /Kliješta/);
 });

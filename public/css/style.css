@@ -175,26 +175,6 @@ body {
 }
 .invoice-overview-paid { border-left: 4px solid #22c55e; }
 .invoice-overview-outstanding { border-left: 4px solid #f59e0b; }
-.equipment-missing-total {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: .75rem;
-  margin-bottom: .75rem;
-  padding: .8rem 1rem;
-  border: 2px solid #dc2626;
-  border-radius: .75rem;
-  background: #fff1f2;
-  color: #1e293b;
-  font-size: 1.1rem;
-  font-weight: 700;
-}
-.equipment-missing-total strong {
-  font-size: 1.65rem;
-  color: #dc2626;
-  line-height: 1.1;
-  white-space: nowrap;
-}
 .equipment-summary {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -240,13 +220,6 @@ body {
 @media (max-width: 575.98px) {
   .invoice-overview { grid-template-columns: 1fr; }
   .equipment-summary { grid-template-columns: 1fr; }
-  .equipment-missing-total {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-  .equipment-missing-total strong {
-    font-size: 1.45rem;
-  }
 }
 .line-item-row > .col-md-3 { position: relative; }
 .service-search-results {
@@ -657,14 +630,6 @@ body {
 }
 [data-bs-theme="dark"] .equipment-summary-card span { color: #cbd8ea; }
 [data-bs-theme="dark"] .equipment-summary-card strong { color: #f4f8ff; }
-[data-bs-theme="dark"] .equipment-missing-total {
-  border-color: #fb7185;
-  background: rgb(127 29 29 / 58%);
-  color: #fff1f2;
-}
-[data-bs-theme="dark"] .equipment-missing-total strong {
-  color: #fecdd3;
-}
 [data-bs-theme="dark"] .equipment-summary-missing,
 [data-bs-theme="dark"] .equipment-summary-required-missing,
 [data-bs-theme="dark"] .equipment-summary-optional-missing {

@@ -42,8 +42,6 @@ initCrud({
   ],
   selection: {
     value: equipmentPrice,
-    totalSelector: "#selected-total",
-    totalMode: "unselected",
     checkLabel: "Posjedujem",
     formatTotal: (total) => equipmentMoney.format(total),
     updateSummary: ({ selected, items }) => {

@@ -32,14 +32,11 @@ window.initCrud = function initCrud(config) {
   }
   const updateSelectionTotal = () => {
     if (!config.selection) return;
-    const total = config.selection.totalMode === "unselected"
-      ? [...knownItems.values()].reduce((sum, item) => {
-          if (selected.has(String(item._id))) return sum;
-          const value = config.selection.value(item);
-          return value === null ? sum : sum + value;
-        }, 0)
-      : [...selected.values()].reduce((sum, value) => sum + value, 0);
-    document.querySelector(config.selection.totalSelector).textContent = config.selection.formatTotal(total);
+    if (config.selection.totalSelector) {
+      const total = [...selected.values()].reduce((sum, value) => sum + value, 0);
+      const totalElement = document.querySelector(config.selection.totalSelector);
+      if (totalElement) totalElement.textContent = config.selection.formatTotal(total);
+    }
     config.selection.updateSummary?.({
       selected,
       items: [...knownItems.values()],
