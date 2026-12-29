@@ -109,6 +109,7 @@ test("equipment prices and selected total follow filtering, edits and archiving"
   const equipmentCss = fs.readFileSync(require.resolve("../public/css/style.css"), "utf8");
   assert.match(equipmentCss, /#edf7ef/);
   assert.match(equipmentCss, /#f8eded/);
+  assert.match(equipmentCss, /\.equipment-summary-owned span[\s\S]*color: #475569/);
   assert.match(fs.readFileSync(require.resolve("../public/js/equipment.js"), "utf8"), /classList\.toggle\("is-active"/);
   assert.equal(counts["#selected-count"].textContent, "3");
   assert.equal(counts["#unselected-count"].textContent, "1");

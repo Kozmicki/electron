@@ -237,6 +237,28 @@ body {
   font-size: 1rem;
   overflow-wrap: anywhere;
 }
+.equipment-summary-owned span,
+.equipment-summary-owned strong,
+.equipment-summary-required-owned span,
+.equipment-summary-required-owned strong,
+.equipment-summary-optional-owned span,
+.equipment-summary-optional-owned strong,
+.equipment-summary-missing span,
+.equipment-summary-missing strong,
+.equipment-summary-required-missing span,
+.equipment-summary-required-missing strong,
+.equipment-summary-optional-missing span,
+.equipment-summary-optional-missing strong {
+  color: #475569;
+}
+.equipment-summary-owned strong,
+.equipment-summary-required-owned strong,
+.equipment-summary-optional-owned strong,
+.equipment-summary-missing strong,
+.equipment-summary-required-missing strong,
+.equipment-summary-optional-missing strong {
+  color: #1e293b;
+}
 .equipment-summary-owned {
   border: 1px solid #a8d8b6;
   border-left: 5px solid #73b98a;
