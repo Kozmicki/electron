@@ -22,11 +22,44 @@ function equipmentHasActiveWarranty(item) {
 let equipmentPriorityFilter = "";
 let equipmentOwnershipFilter = "";
 
+function equipmentDate(value) {
+  if (!value) return "-";
+  const date = new Date(value);
+  return Number.isNaNaN(date.getTime()) ? "-" : date.toLocaleDateString("hr-HR");
+}
+
+function equipmentDetail(label, value) {
+  const text = value === null || value === undefined || value === "" ? "-" : String(value);
+  return `<div class="col-md-6"><div class="equipment-detail-label text-muted small">${label}</div><div class="equipment-detail-value">${window.escapeErpHtml ? window.escapeErpHtml(text) : text}</div></div>`;
+}
+
+function openEquipmentDetails(item) {
+  const content = document.querySelector("#equipment-details-content");
+  const title = document.querySelector("#equipment-details-title");
+  if (!content || !title) return;
+  title.textContent = item.name || "Oprema";
+  content.innerHTML =
+    equipmentDetail("Naziv", item.name) +
+    equipmentDetail("Posjedujem", item.owned ? "Da" : "Ne") +
+    equipmentDetail("Proizvođač", item.manufacturer) +
+    equipmentDetail("Model", item.model) +
+    equipmentDetail("Serijski broj", item.serialNumber) +
+    equipmentDetail("Prioritet", item.priority) +
+    equipmentDetail("Datum kupnje", equipmentDate(item.purchaseDate)) +
+    equipmentDetail("Nabavna cijena", equipmentPrice(item) === null ? "-" : equipmentMoney.format(equipmentPrice(item))) +
+    equipmentDetail("Jamstvo do", equipmentDate(item.warrantyUntil)) +
+    equipmentDetail("Stanje", item.condition) +
+    equipmentDetail("Lokacija", item.location) +
+    equipmentDetail("Napomene servisa", item.serviceNotes);
+  bootstrap.Modal.getOrCreateInstance(document.querySelector("#equipment-details-modal")).show();
+}
+
 initCrud({
   resource: "equipment",
   title: "Oprema",
   sortable: true,
   rowNumber: true,
+  rowDetails: openEquipmentDetails,
   rowClass: (item) => equipmentHasActiveWarranty(item) ? "equipment-warranty-active" : "",
   filterItems: (items) => {
     const priority = equipmentPriorityFilter;

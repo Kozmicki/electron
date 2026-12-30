@@ -315,6 +315,20 @@ window.initCrud = function initCrud(config) {
   });
 
   tableBody?.addEventListener("click", async (event) => {
+    if (config.rowDetails && event.target.closest("tr") && !event.target.closest("button, .crud-select")) {
+      const row = event.target.closest("tr");
+      const id = row?.querySelector("[data-id]")?.dataset.id;
+      if (id) {
+        try {
+          const data = await ErpApi.get(`/api/${config.resource}/${id}`);
+          if (data.item) config.rowDetails(data.item);
+          return;
+        } catch (error) {
+          flash(error.message);
+          return;
+        }
+      }
+    }
     const edit = event.target.closest(".edit");
     const archive = event.target.closest(".archive");
     const deleteRecord = event.target.closest(".delete-record");

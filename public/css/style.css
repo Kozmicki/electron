@@ -148,6 +148,13 @@ body {
   background: rgb(0 0 0 / 50%);
 }
 .crud-table td { vertical-align: middle; }
+.crud-table tbody tr { cursor: pointer; }
+.equipment-detail-label { font-size: .72rem; }
+.equipment-detail-value {
+  margin-top: .12rem;
+  font-weight: 650;
+  white-space: pre-wrap;
+}
 .compact-action {
   width: 2.05rem;
   height: 2.05rem;
