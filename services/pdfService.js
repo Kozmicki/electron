@@ -50,10 +50,10 @@ async function addDocumentHeader(doc, title, number, businessSnapshot, documentW
 
 function addTable(doc, items, y) {
   const columns = [
-    { label: "Opis", x: 50, width: 220 },
-    { label: "Kol.", x: 270, width: 55 },
-    { label: "Jed. cijena", x: 325, width: 90 },
-    { label: "Iznos", x: 415, width: 130 },
+    { label: "Opis", x: 50, width: 250 },
+    { label: "Kol.", x: 300, width: 70 },
+    { label: "Jed. cijena", x: 370, width: 90 },
+    { label: "Iznos", x: 460, width: 85 },
   ];
   doc.font("ErpSans-Bold").fontSize(9);
   columns.forEach((column) => doc.text(column.label, column.x, y, { width: column.width }));
@@ -63,17 +63,18 @@ function addTable(doc, items, y) {
   doc.font("ErpSans").fontSize(9);
   for (const item of items) {
     const quantity = item.quantity?.toString ? item.quantity.toString() : item.quantity;
+    const unit = String(item.unit || "").trim();
     const price = item.unitPrice?.toString ? item.unitPrice.toString() : item.unitPrice;
     const total = item.lineTotal?.toString ? item.lineTotal.toString() : item.lineTotal;
     const description = String(item.description || "").trim();
-    doc.text(item.name || "-", 50, rowY, { width: 220 });
+    doc.text(item.name || "-", 50, rowY, { width: 250 });
     if (description && description !== item.name) {
-      doc.fillColor("#4b5563").text(description, 50, rowY + 11, { width: 220 });
+      doc.fillColor("#4b5563").text(description, 50, rowY + 11, { width: 250 });
       doc.fillColor("#111827");
     }
-    doc.text(String(quantity || 0), 270, rowY, { width: 55 });
-    doc.text(formatEuro(price), 325, rowY, { width: 90 });
-    doc.text(formatEuro(total), 415, rowY, { width: 130, align: "right" });
+    doc.text([String(quantity || 0), unit].filter(Boolean).join(" "), 300, rowY, { width: 70 });
+    doc.text(formatEuro(price), 370, rowY, { width: 90, align: "right" });
+    doc.text(formatEuro(total), 460, rowY, { width: 85, align: "right" });
     rowY += description && description !== item.name ? 36 : 24;
   }
   return rowY;

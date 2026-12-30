@@ -9,6 +9,7 @@ test("offer dates and PDF standard-text spacing follow the document layout", () 
   const invoiceSource = fs.readFileSync(require.resolve("../public/js/invoices.js"), "utf8");
   const pdfSource = fs.readFileSync(require.resolve("../services/pdfService.js"), "utf8");
   assert.match(offerSource, /name:\s*"issueDate".*name:\s*"validUntil"/s);
+  assert.match(offerSource, /name:\s*"client".*full:\s*true/s);
   assert.match(invoiceSource, /name:\s*"issueDate".*name:\s*"dueDate"/s);
   assert.match(pdfSource, /totalsY \+ 118/);
 });
@@ -58,6 +59,15 @@ test("invoice PDF route passes invoice notes to the PDF details", () => {
   assert.match(source, /Način plaćanja/);
   assert.match(source, /Ponuda je važeća do/);
   assert.match(pdfSource, /fontSize\(7\)/);
+});
+
+test("PDF table includes quantity unit", () => {
+  const fs = require("node:fs");
+  const source = fs.readFileSync(require.resolve("../services/pdfService.js"), "utf8");
+  assert.match(source, /\[String\(quantity \|\| 0\), unit\]\.filter\(Boolean\)\.join\(" "\)/);
+  assert.match(source, /width:\s*250/);
+  assert.match(source, /label:\s*"Kol\.", x:\s*300, width:\s*70/);
+  assert.match(source, /width:\s*85, align:\s*"right"/);
 });
 
 test("offer PDF omits the work description heading when only an item has a description", async () => {
