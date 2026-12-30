@@ -13,7 +13,7 @@ async function loadReport() {
     const collections = report.collections || {};
     const cards = [
       ["Prihodi", format(report.revenue), "text-success"],
-      ["Troškovi (uključuju materijal i procijenjene obveze)", format(report.costs), "text-danger"],
+      ["Rashodi (uključuju materijal i procijenjene obveze)", format(report.costs), "text-danger"],
       ["Netto razlika", format(report.profit), "text-primary"],
       ["Interno evidentirani neplaćeni nacrti", format(collections.outstanding), "text-warning"],
       ["Interno neplaćeni nacrti", collections.count || 0, "text-secondary"],

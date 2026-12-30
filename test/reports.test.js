@@ -13,8 +13,12 @@ test("material report nets legacy work order returns against issued quantities",
 test("reports use the Netto razlika label", () => {
   const reportsSource = fs.readFileSync(require.resolve("../public/js/reports.js"), "utf8");
   const reportRouteSource = fs.readFileSync(require.resolve("../routes/reportRoutes.js"), "utf8");
+  const reportsHtml = fs.readFileSync(require.resolve("../public/pages/reports.html"), "utf8");
   assert.match(reportsSource, /Netto razlika/);
   assert.match(reportRouteSource, /Netto razlika/);
+  assert.match(reportsSource, /Rashodi \(uključuju materijal i procijenjene obveze\)/);
+  assert.match(reportRouteSource, /Rashodi \(uključuju materijal i procijenjene obveze\)/);
+  assert.match(reportsHtml, /<h2 class="h5">Rashodi<\/h2>/);
 });
 
 test("reports display filtered expenses safely below material usage", async () => {
