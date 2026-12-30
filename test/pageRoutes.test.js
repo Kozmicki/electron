@@ -13,6 +13,13 @@ test("removed modules are absent while dashboard and suppliers remain", () => {
   assert.doesNotMatch(server, /workOrderRoutes|projectRoutes/);
   assert.match(server, /dashboardRoutes|supplierRoutes/);
 });
+test("internal invoice payment modal uses outstanding amount", () => {
+  const source = fs.readFileSync(require.resolve("../public/js/invoices.js"), "utf8");
+  assert.match(source, /form\.elements\.amount\.value\s*=\s*outstanding\.toFixed\(2\)/);
+  assert.match(source, /decimalValue\(item\.total\)\s*-\s*decimalValue\(item\.paidAmount\)/);
+  assert.match(source, /form\.elements\.method\.value\s*=\s*item\.paymentMethod/);
+});
+
 test("invoices are sorted by creation time like offers", () => {
   const source = fs.readFileSync(require.resolve("../routes/invoiceRoutes.js"), "utf8");
   assert.match(source, /\.sort\(\{ createdAt: -1 \}\)/);

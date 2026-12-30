@@ -97,8 +97,14 @@ initCrud({
     } else if (action === "payment") {
       const form = document.querySelector("#payment-form");
       form.elements.invoice.value = item._id;
-      form.elements.amount.value = "";
+      const decimalValue = (value) => Number(value?.$numberDecimal ?? value ?? 0);
+      const outstanding = Math.max(
+        decimalValue(item.total) - decimalValue(item.paidAmount),
+        0,
+      );
+      form.elements.amount.value = outstanding.toFixed(2);
       form.elements.date.value = new Date().toISOString().slice(0, 10);
+      if (item.paymentMethod) form.elements.method.value = item.paymentMethod;
       paymentModal.show();
     } else if (action === "responses") {
       const details = await ErpApi.get(`/api/invoices/${item._id}`);
