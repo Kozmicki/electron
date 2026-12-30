@@ -3,6 +3,12 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const vm = require("node:vm");
 
+test("equipment date formatting uses valid Number.isNaN API", () => {
+  const source = fs.readFileSync(require.resolve("../public/js/equipment.js"), "utf8");
+  assert.doesNotMatch(source, /isNaNaN/);
+  assert.match(source, /Number\.isNaN\(date\.getTime\(\)\)/);
+});
+
 test("equipment prices and selected total follow filtering, edits and archiving", async () => {
   const listeners = {};
   const table = {

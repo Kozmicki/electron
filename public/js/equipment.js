@@ -25,7 +25,7 @@ let equipmentOwnershipFilter = "";
 function equipmentDate(value) {
   if (!value) return "-";
   const date = new Date(value);
-  return Number.isNaNaN(date.getTime()) ? "-" : date.toLocaleDateString("hr-HR");
+  return Number.isNaN(date.getTime()) ? "-" : date.toLocaleDateString("hr-HR");
 }
 
 function equipmentDetail(label, value) {
