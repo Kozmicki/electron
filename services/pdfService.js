@@ -56,7 +56,10 @@ function addTable(doc, items, y) {
     { label: "Iznos", x: 460, width: 85 },
   ];
   doc.font("ErpSans-Bold").fontSize(9);
-  columns.forEach((column) => doc.text(column.label, column.x, y, { width: column.width }));
+  columns.forEach((column) => {
+    const align = ["Jed. cijena", "Iznos"].includes(column.label) ? "right" : "left";
+    doc.text(column.label, column.x, y, { width: column.width, align });
+  });
   doc.moveTo(50, y + 14).lineTo(545, y + 14).strokeColor("#d1d5db").stroke();
 
   let rowY = y + 22;

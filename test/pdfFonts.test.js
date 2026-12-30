@@ -65,6 +65,7 @@ test("PDF table includes quantity unit", () => {
   const fs = require("node:fs");
   const source = fs.readFileSync(require.resolve("../services/pdfService.js"), "utf8");
   assert.match(source, /\[String\(quantity \|\| 0\), unit\]\.filter\(Boolean\)\.join\(" "\)/);
+  assert.match(source, /\["Jed\. cijena", "Iznos"\]\.includes\(column\.label\)/);
   assert.match(source, /width:\s*250/);
   assert.match(source, /label:\s*"Kol\.", x:\s*300, width:\s*70/);
   assert.match(source, /width:\s*85, align:\s*"right"/);
