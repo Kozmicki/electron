@@ -103,6 +103,7 @@ test("equipment prices and selected total follow filtering, edits and archiving"
   assert.match(fs.readFileSync(require.resolve("../public/pages/equipment.html"), "utf8"), /Tamniji redovi označavaju alat ili opremu pod važećim jamstvom/);
   assert.match(fs.readFileSync(require.resolve("../public/pages/equipment.html"), "utf8"), /equipment-details-modal/);
   assert.match(fs.readFileSync(require.resolve("../public/js/equipment.js"), "utf8"), /rowDetails:\s*openEquipmentDetails/);
+  assert.match(fs.readFileSync(require.resolve("../public/pages/equipment.html"), "utf8"), /id="equipment-details-edit"/);
   assert.doesNotMatch(fs.readFileSync(require.resolve("../public/pages/equipment.html"), "utf8"), /id="search"[^>]*max-width:360px/);
   assert.match(fs.readFileSync(require.resolve("../public/pages/equipment.html"), "utf8"), /class="d-flex gap-2 mb-3"/);
   assert.match(fs.readFileSync(require.resolve("../public/pages/equipment.html"), "utf8"), /<th>Datum kupnje<\/th><th>Akcije<\/th>/);

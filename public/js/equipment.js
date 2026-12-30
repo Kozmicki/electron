@@ -36,8 +36,10 @@ function equipmentDetail(label, value) {
 function openEquipmentDetails(item) {
   const content = document.querySelector("#equipment-details-content");
   const title = document.querySelector("#equipment-details-title");
+  const editButton = document.querySelector("#equipment-details-edit");
   if (!content || !title) return;
   title.textContent = item.name || "Oprema";
+  if (editButton) editButton.dataset.id = item._id;
   content.innerHTML =
     equipmentDetail("Naziv", item.name) +
     equipmentDetail("Posjedujem", item.owned ? "Da" : "Ne") +
@@ -53,6 +55,14 @@ function openEquipmentDetails(item) {
     equipmentDetail("Napomene servisa", item.serviceNotes);
   bootstrap.Modal.getOrCreateInstance(document.querySelector("#equipment-details-modal")).show();
 }
+
+document.querySelector("#equipment-details-edit")?.addEventListener("click", () => {
+  const editId = document.querySelector("#equipment-details-edit")?.dataset.id;
+  if (!editId) return;
+  bootstrap.Modal.getInstance(document.querySelector("#equipment-details-modal"))?.hide();
+  const editButton = [...document.querySelectorAll(".edit")].find((button) => button.dataset.id === editId);
+  editButton?.click();
+});
 
 initCrud({
   resource: "equipment",
