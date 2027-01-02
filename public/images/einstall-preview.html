@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="hr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>eINSTALL — provjera logotipa</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px;
+      background: #e5e7eb;
+      color: #111827;
+      font-family: Arial, sans-serif;
+    }
+    h1 { margin: 0 0 24px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .card {
+      min-height: 280px;
+      padding: 24px;
+      border-radius: 16px;
+    }
+    .light { background: #fff; }
+    .dark { background: #111827; }
+    .label {
+      margin-bottom: 16px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .dark .label { color: #fff; }
+    .logo { width: 100%; height: auto; }
+    .symbol {
+      display: block;
+      width: 180px;
+      height: 180px;
+      margin: auto;
+    }
+    .mono-dark { filter: invert(1); }
+    @media (max-width: 800px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <h1>eINSTALL — provjera čitljivosti</h1>
+  <div class="grid">
+    <section class="card light">
+      <div class="label">Svijetla podloga — primarna verzija</div>
+      <img class="logo" src="einstall-logo.svg" alt="eINSTALL primarni logo">
+    </section>
+    <section class="card dark">
+      <div class="label">Tamna podloga — primarna verzija</div>
+      <img class="logo" src="einstall-logo.svg" alt="eINSTALL primarni logo">
+    </section>
+    <section class="card light">
+      <div class="label">Svijetla podloga — simbol</div>
+      <img class="symbol" src="einstall-symbol.svg" alt="eINSTALL simbol">
+    </section>
+    <section class="card dark">
+      <div class="label">Tamna podloga — simbol</div>
+      <img class="symbol" src="einstall-symbol.svg" alt="eINSTALL simbol">
+    </section>
+    <section class="card light">
+      <div class="label">Svijetla podloga — jednobojni logo</div>
+      <img class="logo" src="einstall-monochrome.svg" alt="eINSTALL jednobojni logo">
+    </section>
+    <section class="card dark">
+      <div class="label">Tamna podloga — jednobojni logo</div>
+      <img class="logo mono-dark" src="einstall-monochrome.svg" alt="eINSTALL jednobojni logo">
+    </section>
+  </div>
+</body>
+</html>
