@@ -35,13 +35,13 @@
     }
     .dark .label { color: #fff; }
     .logo { width: 100%; height: auto; }
+    .dark img { filter: invert(1) hue-rotate(180deg); }
     .symbol {
       display: block;
       width: 180px;
       height: 180px;
       margin: auto;
     }
-    .mono-dark { filter: invert(1); }
     @media (max-width: 800px) {
       .grid { grid-template-columns: 1fr; }
     }
@@ -72,7 +72,7 @@
     </section>
     <section class="card dark">
       <div class="label">Tamna podloga — jednobojni logo</div>
-      <img class="logo mono-dark" src="einstall-monochrome.svg" alt="eINSTALL jednobojni logo">
+      <img class="logo" src="einstall-monochrome.svg" alt="eINSTALL jednobojni logo">
     </section>
   </div>
 </body>

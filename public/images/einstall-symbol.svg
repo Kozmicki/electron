@@ -1,15 +1,11 @@
+<?xml version="1.0" ?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
-  <title id="title">eINSTALL symbol</title>
-  <desc id="desc">Grafički simbol spoja i energije tvrtke eINSTALL.</desc>
-
-  <g fill="none" stroke="#111827" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M24 64H42L58 48V28"/>
-    <path d="M104 64H86L70 80V100"/>
+  <title id="title">eINSTALL — simbol eI</title>
+  <desc id="desc">Spojeni monogram malog e i velikog I.</desc>
+  <g fill="none" stroke="#111827" stroke-width="10" stroke-linecap="square" stroke-linejoin="round">
+    <path d="M80 20V108M68 20H96M68 108H96"/>
   </g>
-  <path d="M42 64H55L65 54V42L82 42L70 58V70L86 70L66 94L58 82V73L42 73Z" fill="#22C55E"/>
-  <circle cx="24" cy="64" r="9" fill="#111827"/>
-  <circle cx="104" cy="64" r="9" fill="#111827"/>
-  <circle cx="58" cy="28" r="7" fill="#22C55E"/>
-  <circle cx="70" cy="100" r="7" fill="#22C55E"/>
-
+  <g fill="none" stroke="#22C55E" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M72 64H27C27 48 38 38 51 38C64 38 73 48 73 63C73 80 63 90 49 90C35 90 26 80 26 64"/>
+  </g>
 </svg>
