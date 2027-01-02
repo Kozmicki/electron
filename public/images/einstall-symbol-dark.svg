@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">Simbol eINSTALL — tamna podloga</title>
+  <desc id="desc">Samostalni simbol eINSTALL za tamnu podlogu.</desc>
+
+  <g fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M26 48V34L39 21H52M76 21H86L92 27"/>
+    <path d="M26 80V94L39 107H52M76 107H86L92 101"/>
+    <path d="M26 64H10M100 64H119M100 34V92"/>
+    <path d="M82 17V21"/>
+  </g>
+  <circle cx="9" cy="64" r="5" fill="#22C55E"/>
+  <circle cx="119" cy="64" r="5" fill="#22C55E"/>
+  <circle cx="82" cy="12" r="5" fill="#22C55E"/>
+
+  <path d="M407 306Q407 345 382.5 373.0Q358 401 309 401Q285 401 265.0 393.5Q245 386 230.0 373.0Q215 360 206.0 342.5Q197 325 196 306ZM558 243Q558 233 558.0 223.0Q558 213 557 204H196Q198 183 208.5 166.0Q219 149 235.5 136.5Q252 124 272.5 117.0Q293 110 315 110Q354 110 381.0 124.5Q408 139 425 162L539 90Q504 39 446.5 11.5Q389 -16 313 -16Q257 -16 207.0 1.5Q157 19 119.5 52.5Q82 86 60.5 135.0Q39 184 39 247Q39 308 60.0 357.5Q81 407 117.0 441.5Q153 476 202.0 495.0Q251 514 308 514Q363 514 409.0 495.5Q455 477 488.0 442.0Q521 407 539.5 357.0Q558 307 558 243Z" fill="#22C55E" transform="translate(28.000 84.000) scale(0.074000 -0.074000)"/>
+  <path d="M73 0V708H245V0Z" fill="#FFFFFF" transform="translate(69.000 92.000) scale(0.082000 -0.082000)"/>
+</svg>
