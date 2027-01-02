@@ -7,7 +7,7 @@
     <path d="M26 48V34L39 21H52M76 21H86L92 27"/>
     <path d="M26 80V94L39 107H52M76 107H86L92 101"/>
     <path d="M26 64H10M100 64H119M100 34V92"/>
-    <path d="M82 17V27" stroke="#111827" stroke-width="2.5"/>
+    <path d="M82 17V21"/>
   </g>
   <circle cx="9" cy="64" r="5" fill="#111827"/>
   <circle cx="119" cy="64" r="5" fill="#111827"/>
