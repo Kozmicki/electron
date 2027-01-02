@@ -26,21 +26,22 @@ function normalizeBusinessName(name) {
 async function addDocumentHeader(doc, title, number, businessSnapshot, documentWarning) {
   const settings = businessSnapshot || await BusinessSettings.findOne();
   const logo = settings?.logoPath ? path.join(__dirname, "..", settings.logoPath) : null;
-  if (logo && fs.existsSync(logo)) {
+  const hasLogo = logo && fs.existsSync(logo);
+  if (hasLogo) {
     if (settings.logoMimeType === "image/svg+xml" || path.extname(logo).toLowerCase() === ".svg") {
-      SVGtoPDF(doc, fs.readFileSync(logo, "utf8"), 50, 42, { width: 54, height: 54 });
+      SVGtoPDF(doc, fs.readFileSync(logo, "utf8"), 50, 42, { width: 140, height: 70 });
     } else {
-      doc.image(logo, 50, 42, { fit: [54, 54] });
+      doc.image(logo, 50, 42, { fit: [140, 70] });
     }
   }
-  const left = logo && fs.existsSync(logo) ? 115 : 50;
-  doc.font("ErpSans-Bold").fontSize(20).text(normalizeBusinessName(settings?.name), left, 45);
+  const left = hasLogo ? 205 : 50;
+  doc.font("ErpSans-Bold").fontSize(20).text(normalizeBusinessName(settings?.name), left, 45, { width: 175 });
   doc.font("ErpSans").fontSize(9).fillColor("#4b5563")
-    .text(settings?.ownerName ? `Vlasnik: ${settings.ownerName}` : "", left, 80)
-    .text([settings?.address, settings?.postalCode, settings?.city].filter(Boolean).join(", "), left, 94)
-    .text([settings?.phone, settings?.email].filter(Boolean).join(" | "), left, 108)
-    .text(settings?.oib ? `OIB: ${settings.oib}` : "", left, 122)
-    .text(settings?.iban ? `IBAN: ${settings.iban}${settings.bank ? ` | ${settings.bank}` : ""}` : "", left, 136);
+    .text(settings?.ownerName ? `Vlasnik: ${settings.ownerName}` : "", left, 80, { width: 175 })
+    .text([settings?.address, settings?.postalCode, settings?.city].filter(Boolean).join(", "), left, 94, { width: 175 })
+    .text([settings?.phone, settings?.email].filter(Boolean).join(" | "), left, 108, { width: 175 })
+    .text(settings?.oib ? `OIB: ${settings.oib}` : "", left, 122, { width: 175 })
+    .text(settings?.iban ? `IBAN: ${settings.iban}${settings.bank ? ` | ${settings.bank}` : ""}` : "", left, 136, { width: 175 });
   doc.fillColor("#111827").font("ErpSans-Bold").fontSize(16).text(title, 380, 45, { width: 160, align: "right" });
   doc.font("ErpSans").fontSize(10).text(number, 380, 68, { width: 160, align: "right" });
   doc.moveTo(50, 150).lineTo(545, 150).strokeColor("#d1d5db").stroke();
