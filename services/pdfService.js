@@ -1,4 +1,5 @@
 const PDFDocument = require("pdfkit");
+const SVGtoPDF = require("svg-to-pdfkit");
 const BusinessSettings = require("../models/BusinessSettings");
 const fs = require("fs");
 const path = require("path");
@@ -26,7 +27,11 @@ async function addDocumentHeader(doc, title, number, businessSnapshot, documentW
   const settings = businessSnapshot || await BusinessSettings.findOne();
   const logo = settings?.logoPath ? path.join(__dirname, "..", settings.logoPath) : null;
   if (logo && fs.existsSync(logo)) {
-    doc.image(logo, 50, 42, { fit: [54, 54] });
+    if (settings.logoMimeType === "image/svg+xml" || path.extname(logo).toLowerCase() === ".svg") {
+      SVGtoPDF(doc, fs.readFileSync(logo, "utf8"), 50, 42, { width: 54, height: 54 });
+    } else {
+      doc.image(logo, 50, 42, { fit: [54, 54] });
+    }
   }
   const left = logo && fs.existsSync(logo) ? 115 : 50;
   doc.font("ErpSans-Bold").fontSize(20).text(normalizeBusinessName(settings?.name), left, 45);

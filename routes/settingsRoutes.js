@@ -3,12 +3,36 @@ const bcrypt = require("bcryptjs");
 const BusinessSettings = require("../models/BusinessSettings");
 const User = require("../models/User");
 const { requireAuth, requireRole } = require("../middleware/auth");
-const { upload, verifyFileSignature } = require("../middleware/upload");
+const { logoUpload, upload, validateSvgLogo, verifyFileSignature } = require("../middleware/upload");
 const fs = require("fs");
 const path = require("path");
 const { z } = require("zod");
 
 const router = express.Router();
+
+function getLogoMimeType(settings, file) {
+  const allowedMimeTypes = new Set(["image/jpeg", "image/png", "image/svg+xml"]);
+  if (allowedMimeTypes.has(settings.logoMimeType)) return settings.logoMimeType;
+  const extensionTypes = new Map([
+    [".jpg", "image/jpeg"],
+    [".jpeg", "image/jpeg"],
+    [".png", "image/png"],
+    [".svg", "image/svg+xml"],
+  ]);
+  const extensionType = extensionTypes.get(path.extname(file).toLowerCase());
+  if (extensionType) return extensionType;
+
+  const signature = Buffer.alloc(8);
+  const descriptor = fs.openSync(file, "r");
+  try {
+    fs.readSync(descriptor, signature, 0, signature.length, 0);
+  } finally {
+    fs.closeSync(descriptor);
+  }
+  if (signature.equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))) return "image/png";
+  if (signature[0] === 0xff && signature[1] === 0xd8 && signature[2] === 0xff) return "image/jpeg";
+  return "application/octet-stream";
+}
 
 router.get("/app-name", async (req, res, next) => {
   try {
@@ -34,24 +58,31 @@ router.get("/", async (req, res, next) => {
 
 router.put("/", requireRole("administrator"), async (req, res, next) => {
   try {
-    const { logoPath, ...editable } = req.body;
+    const { logoPath, logoMimeType, ...editable } = req.body;
     if (/\beohm\b/i.test(String(editable.name || "").trim())) editable.name = "Electron";
     const settings = await BusinessSettings.findOneAndUpdate({}, editable, { returnDocument: "after", upsert: true, runValidators: true, setDefaultsOnInsert: true });
     res.json({ success: true, settings });
   } catch (error) { next(error); }
 });
 
-router.post("/logo", requireRole("administrator"), upload.single("logo"), async (req, res, next) => {
+router.post("/logo", requireRole("administrator"), logoUpload.single("logo"), async (req, res, next) => {
   try {
-    if (!req.file) return res.status(400).json({ success: false, message: "Odaberite PNG ili JPEG logo." });
-    if (!["image/png", "image/jpeg"].includes(req.file.mimetype)) {
+    if (!req.file) return res.status(400).json({ success: false, message: "Odaberite PNG, JPEG ili SVG logo." });
+    if (!["image/png", "image/jpeg", "image/svg+xml"].includes(req.file.mimetype)) {
       fs.unlinkSync(req.file.path);
-      return res.status(400).json({ success: false, message: "Logo mora biti PNG ili JPEG." });
+      return res.status(400).json({ success: false, message: "Logo mora biti PNG, JPEG ili SVG." });
     }
-    verifyFileSignature(req.file);
+    if (req.file.mimetype === "image/svg+xml") {
+      validateSvgLogo(fs.readFileSync(req.file.path, "utf8"));
+    } else {
+      verifyFileSignature(req.file);
+    }
     const settings = await BusinessSettings.findOneAndUpdate(
       {},
-      { logoPath: path.relative(path.join(__dirname, ".."), req.file.path).replace(/\\/g, "/") },
+      {
+        logoPath: path.relative(path.join(__dirname, ".."), req.file.path).replace(/\\/g, "/"),
+        logoMimeType: req.file.mimetype,
+      },
       { returnDocument: "after", upsert: true, runValidators: true, setDefaultsOnInsert: true }
     );
     res.json({ success: true, logoPath: settings.logoPath });
@@ -67,7 +98,11 @@ router.get("/logo", async (req, res, next) => {
     if (!settings?.logoPath) return res.status(404).json({ success: false, message: "Logo nije postavljen." });
     const file = path.join(__dirname, "..", settings.logoPath);
     if (!fs.existsSync(file)) return res.status(404).json({ success: false, message: "Datoteka logotipa nije dostupna." });
-    res.type(path.extname(file)).sendFile(file);
+    const mimeType = getLogoMimeType(settings, file);
+    if (mimeType === "image/svg+xml") {
+      res.set("Content-Security-Policy", "default-src 'none'; style-src 'unsafe-inline'; img-src data:; sandbox");
+    }
+    res.type(mimeType).sendFile(file);
   } catch (error) { next(error); }
 });
 

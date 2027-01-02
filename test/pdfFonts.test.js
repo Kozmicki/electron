@@ -35,6 +35,34 @@ test("business PDFs embed a Unicode font for Croatian characters", async () => {
   assert.ok(content.includes("/FontFile2"));
   assert.ok(content.includes("/ToUnicode"));
 });
+
+test("business PDFs render uploaded SVG logos as vector content", async () => {
+  const document = await createBusinessDocument(
+    "Ponuda",
+    "PON-SVG",
+    { name: "Klijent" },
+    [],
+    { subtotal: "0", taxRate: "0", taxAmount: "0", total: "0" },
+    {
+      businessSnapshot: {
+        name: "Electron",
+        logoPath: "public/images/einstall-logo.svg",
+        logoMimeType: "image/svg+xml",
+      },
+    }
+  );
+  const chunks = [];
+  const pdf = await new Promise((resolve, reject) => {
+    document.on("data", (chunk) => chunks.push(chunk));
+    document.on("error", reject);
+    document.on("end", () => resolve(Buffer.concat(chunks)));
+  });
+  const content = pdf.toString("latin1");
+
+  assert.ok(content.startsWith("%PDF-"));
+  assert.doesNotMatch(content, /\/Subtype \/Image/);
+});
+
 test("business PDF header includes OIB and banking details", () => {
   const fs = require("node:fs");
   const source = fs.readFileSync(require.resolve("../services/pdfService.js"), "utf8");

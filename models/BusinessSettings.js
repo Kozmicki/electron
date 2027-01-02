@@ -15,6 +15,7 @@ const businessSettingsSchema = new mongoose.Schema({
   vatRate: { type: mongoose.Schema.Types.Decimal128, default: "25" },
   logoUrl: { type: String, default: "" },
   logoPath: { type: String, default: "" },
+  logoMimeType: { type: String, enum: ["", "image/png", "image/jpeg", "image/svg+xml"], default: "" },
   paymentTerms: { type: String, default: "Plaćanje u roku 8 dana." },
   offerText: { type: String, default: "" },
   invoiceText: { type: String, default: "" },
